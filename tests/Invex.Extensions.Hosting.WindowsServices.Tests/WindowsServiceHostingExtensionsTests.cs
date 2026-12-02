@@ -101,6 +101,16 @@ public class WindowsServiceHostingExtensionsTests
     }
 
     [Test]
+    public void AddWindowsServiceIntegration_Rejects_Names_ServiceBase_Cannot_Run()
+    {
+        // Arrange
+        var builder = Host.CreateApplicationBuilder([]);
+
+        // Act + Assert
+        Should.Throw<ArgumentException>(() => builder.AddWindowsServiceIntegration(options => options.ServiceName = new string('x', 81)));
+    }
+
+    [Test]
     public void UseWindowsServiceIntegration_Stores_Options_For_The_Commands()
     {
         // Arrange

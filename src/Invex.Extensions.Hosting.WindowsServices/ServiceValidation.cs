@@ -7,6 +7,8 @@ internal static class ServiceValidation
 {
     public static readonly TimeSpan DefaultTimeout = TimeSpan.FromSeconds(30);
 
+    public const int MaxServiceNameLength = 80;
+
     internal static void EnsureWindows()
     {
         if (!IsWindows)
@@ -42,8 +44,10 @@ internal static class ServiceValidation
         if (string.IsNullOrWhiteSpace(serviceName))
             throw new ArgumentException("A service name is required.", parameterName);
 
-        if (serviceName!.Length > 256)
-            throw new ArgumentException("The service name can't be longer than 256 characters.", parameterName);
+        // The Service Control Manager allows 256 characters, but ServiceBase (which runs the service) allows 80.
+        if (serviceName!.Length > MaxServiceNameLength)
+            throw new ArgumentException($"The service name can't be longer than {MaxServiceNameLength} characters.",
+                parameterName);
 
         if (serviceName.IndexOfAny(['/', '\\']) >= 0)
             throw new ArgumentException("The service name can't contain '/' or '\\'.", parameterName);

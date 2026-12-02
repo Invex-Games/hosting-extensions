@@ -157,6 +157,37 @@ public class WindowsServiceCommandsTests
     }
 
     [Test]
+    public void Unknown_Commands_Are_Reported_Before_Options()
+    {
+        // Act
+        Run("service", "instal", "--start", "delayed");
+
+        // Assert
+        _error.ToString().ShouldContain("unknown service command 'instal'");
+    }
+
+    [Test]
+    public void Install_Password_Applies_To_A_Configured_User_Account()
+    {
+        // Arrange
+        _configured.Account = ServiceAccount.User(@"CORP\svc-worker");
+        WindowsServiceOptions? installed = null;
+
+        A
+            .CallTo(() => _manager.Install(A<WindowsServiceOptions>._, A<string>._))
+            .Invokes((WindowsServiceOptions options, string _) => installed = options);
+
+        // Act
+        var exitCode = Run("service", "install", "--password", "s3cret");
+
+        // Assert
+        exitCode.ShouldBe(0, _error.ToString());
+        installed!.Account.Name.ShouldBe(@"CORP\svc-worker");
+        installed.Account.Password.ShouldBe("s3cret");
+        _configured.Account.Password.ShouldBeNull();
+    }
+
+    [Test]
     public void Install_Recovery_None_Disables_Restarts()
     {
         // Arrange
@@ -248,6 +279,9 @@ public class WindowsServiceCommandsTests
     [TestCase("service", "start", "--", "x")]
     [TestCase("service", "start", "--name", @"bad\name")]
     [TestCase("service", "start", "stray")]
+    [TestCase("service", "instal", "--start", "delayed")]
+    [TestCase("service", "start", "--name", "a123456789b123456789c123456789d123456789e123456789f123456789g123456789h123456789X")]
+    [TestCase("service", "install", "--display-name", "x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789X")]
     public void Invalid_Usage_Returns_2(params string[] args)
     {
         // Act

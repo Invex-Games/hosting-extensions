@@ -64,6 +64,10 @@ public static class WindowsServiceHostingExtensions
     /// <param name="configure">Configures the service, or <see langword="null" /> to use the defaults.</param>
     /// <returns><paramref name="builder" />, so further calls can be chained.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="builder" /> is <see langword="null" />.</exception>
+    /// <exception cref="ArgumentException">
+    ///     The configured <see cref="WindowsServiceOptions.ServiceName" /> is longer than 80 characters or contains
+    ///     <c>/</c> or <c>\</c>.
+    /// </exception>
     /// <remarks>
     ///     Unset names default to <see cref="IHostEnvironment.ApplicationName" />. Call this once; a second call
     ///     replaces the options the service commands use.
@@ -92,6 +96,10 @@ public static class WindowsServiceHostingExtensions
     /// <param name="configure">Configures the service, or <see langword="null" /> to use the defaults.</param>
     /// <returns><paramref name="hostBuilder" />, so further calls can be chained.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="hostBuilder" /> is <see langword="null" />.</exception>
+    /// <exception cref="ArgumentException">
+    ///     The configured <see cref="WindowsServiceOptions.ServiceName" /> is longer than 80 characters or contains
+    ///     <c>/</c> or <c>\</c>.
+    /// </exception>
     /// <remarks>
     ///     Unset names default to the entry assembly's name, which is the host's default application name. Call this
     ///     once; a second call replaces the options the service commands use.
@@ -118,6 +126,10 @@ public static class WindowsServiceHostingExtensions
         var options = new WindowsServiceOptions();
         configure?.Invoke(options);
         options.ApplyDefaults(applicationName);
+
+        // Fail on every run, not only when Windows starts the service and ServiceBase rejects the name.
+        if (!string.IsNullOrWhiteSpace(options.ServiceName))
+            ServiceValidation.ValidateServiceName(options.ServiceName, nameof(configure));
 
         return options;
     }

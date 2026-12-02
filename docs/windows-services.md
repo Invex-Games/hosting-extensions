@@ -61,7 +61,7 @@ them as its defaults:
 
 | Setting | Default | Command-line override |
 |---|---|---|
-| `ServiceName` | The application name (normally the entry assembly's name) | `--name` |
+| `ServiceName` | The application name (normally the entry assembly's name); at most 80 characters | `--name` |
 | `DisplayName` | `ServiceName` | `--display-name` |
 | `Description` | None | `--description` |
 | `StartType` | `Automatic` | `--start automatic\|delayed\|manual\|disabled` |
@@ -124,7 +124,8 @@ When the app stops itself, this package reports a non-zero exit code if:
 
 - something called <xref:Invex.Extensions.Hosting.Control.IHostControl>`.StopApplication(exitCode)` with a non-zero
   code (or otherwise set `Environment.ExitCode`), or
-- a `BackgroundService` failed and the host stopped because of it (the default `BackgroundServiceExceptionBehavior`).
+- a `BackgroundService` ended with an exception, including an `OperationCanceledException` such as an HTTP timeout,
+  and the host stopped because of it (the default `BackgroundServiceExceptionBehavior`).
 
 Microsoft's own lifetime always reports a clean stop in both cases, so without this the service would not be restarted.
 Stopping the service from the Services console or `myapp service stop` reports 0 unless the app set an exit code, so

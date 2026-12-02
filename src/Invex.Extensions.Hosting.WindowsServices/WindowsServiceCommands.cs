@@ -195,6 +195,14 @@ public static class WindowsServiceCommands
             return Success;
         }
 
+        if (verb is not ("install" or "uninstall" or "start" or "stop" or "status"))
+        {
+            error.WriteLine($"error: unknown service command '{args[1]}'.");
+            error.WriteLine("Run with 'service help' for usage.");
+
+            return UsageError;
+        }
+
         ParsedArguments parsed;
 
         try
@@ -214,7 +222,11 @@ public static class WindowsServiceCommands
         try
         {
             options = parsed.Apply(configured);
-            ServiceValidation.ValidateServiceName(options.ServiceName, "--name");
+
+            if (verb is "install")
+                ServiceValidation.ValidateForInstall(options);
+            else
+                ServiceValidation.ValidateServiceName(options.ServiceName, "--name");
         }
         catch (Exception ex) when (ex is FormatException or ArgumentException)
         {
@@ -231,7 +243,6 @@ public static class WindowsServiceCommands
             switch (verb)
             {
                 case "install":
-                    ServiceValidation.ValidateForInstall(options);
                     var binaryPath = ServiceCommandLine.Build(currentProgram(), options.Arguments);
                     manager.Install(options, binaryPath);
                     output.WriteLine($"Installed service '{name}' to run {binaryPath} as {options.Account}.");
@@ -267,16 +278,14 @@ public static class WindowsServiceCommands
                     return Success;
 
                 default:
-                    error.WriteLine($"error: unknown service command '{args[1]}'.");
-                    error.WriteLine("Run with 'service help' for usage.");
-
-                    return UsageError;
+                    throw new InvalidOperationException($"Unhandled service command '{verb}'.");
             }
         }
         catch (Exception ex) when (ex is InvalidOperationException
                                        or UnauthorizedAccessException
                                        or Win32Exception
                                        or System.ServiceProcess.TimeoutException
+                                       or System.Security.SecurityException
                                        or ArgumentException)
         {
             error.WriteLine($"error: {ex.Message}");
@@ -422,12 +431,14 @@ public static class WindowsServiceCommands
             if (_values.TryGetValue("start", out var start))
                 options.StartType = ParseStartType(start);
 
+            _values.TryGetValue("password", out var password);
+
             if (_values.TryGetValue("account", out var account))
-                options.Account = ServiceAccount.Parse(account, _values.TryGetValue("password", out var password)
-                    ? password
-                    : null);
-            else if (_values.ContainsKey("password"))
-                throw new FormatException("'--password' needs '--account'.");
+                options.Account = ServiceAccount.Parse(account, password);
+            else if (password is not null)
+                options.Account = IsBuiltIn(options.Account)
+                    ? throw new FormatException("'--password' needs '--account' or a configured user account.")
+                    : ServiceAccount.User(options.Account.Name!, password);
 
             options.Recovery = ApplyRecovery(options.Recovery);
 
@@ -488,6 +499,12 @@ public static class WindowsServiceCommands
 
             return new(delays, reset, keepRestarting);
         }
+
+        private static bool IsBuiltIn(ServiceAccount account) =>
+            account == ServiceAccount.LocalService
+            || account == ServiceAccount.NetworkService
+            || account == ServiceAccount.LocalSystem
+            || account.Name is null;
 
         private static ServiceStartType ParseStartType(string value) =>
             value.Trim().ToLowerInvariant() switch
