@@ -1,4 +1,5 @@
 using System.Security.Principal;
+using System.Text;
 
 namespace Invex.Extensions.Hosting.WindowsServices.Tests;
 
@@ -76,7 +77,7 @@ public class ServiceIntegrationTests
 
         // Assert
         var started = await WaitForStartsAsync(2, RestartWait);
-        started.ShouldBeGreaterThanOrEqualTo(2, "The Service Control Manager should restart the service.");
+        started.ShouldBeGreaterThanOrEqualTo(2, $"The Service Control Manager should restart the service.{Diagnostics()}");
     }
 
     [Test]
@@ -178,12 +179,83 @@ public class ServiceIntegrationTests
     }
 
     private string[] ReadStarts() =>
-        File.Exists(_marker)
-            ? File
-                .ReadAllLines(_marker)
-                .Where(line => line.StartsWith("started ", StringComparison.Ordinal))
-                .ToArray()
-            : [];
+        ReadMarker()
+            .Where(line => line.StartsWith("started ", StringComparison.Ordinal))
+            .ToArray();
+
+    /// <summary>
+    ///     Reads the marker file without blocking the service: sharing it for writing means a service appending its
+    ///     "started" line at the same moment doesn't fail with a sharing violation.
+    /// </summary>
+    private string[] ReadMarker()
+    {
+        if (!File.Exists(_marker))
+            return [];
+
+        using var stream = new FileStream(_marker, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        using var reader = new StreamReader(stream);
+
+        return reader
+            .ReadToEnd()
+            .Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
+    }
+
+    /// <summary>
+    ///     What the service and Windows recorded, for a failed assertion: the marker file, the service's state, and
+    ///     recent event log entries about the service.
+    /// </summary>
+#if NET
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+#endif
+    private string Diagnostics()
+    {
+        var text = new StringBuilder();
+        text.AppendLine().AppendLine($"Marker: {string.Join(" | ", ReadMarkerSafely())}");
+
+        try
+        {
+            text.AppendLine($"Status: {WindowsServiceInstaller.GetStatus(_serviceName)?.ToString() ?? "not installed"}");
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or Win32Exception)
+        {
+            text.AppendLine($"Status: {ex.Message}");
+        }
+
+        var since = DateTime.Now - TimeSpan.FromMinutes(3);
+
+        foreach (var log in new[] { "Application", "System" })
+        {
+            try
+            {
+                using var eventLog = new EventLog(log);
+
+                foreach (var entry in eventLog.Entries.Cast<EventLogEntry>().Where(e => e.TimeGenerated >= since).ToList())
+                {
+                    if (entry.Source is "Service Control Manager" or ".NET Runtime" or "Application Error" or "InvexHostingTestService"
+                        || entry.Message.Contains(_serviceName))
+                        text.AppendLine($"[{log} {entry.TimeGenerated:HH:mm:ss} {entry.Source} {entry.InstanceId}] {entry.Message}");
+                }
+            }
+            catch (Exception ex) when (ex is InvalidOperationException or Win32Exception or System.Security.SecurityException)
+            {
+                text.AppendLine($"{log} log unavailable: {ex.Message}");
+            }
+        }
+
+        return text.ToString();
+    }
+
+    private string[] ReadMarkerSafely()
+    {
+        try
+        {
+            return ReadMarker();
+        }
+        catch (IOException ex)
+        {
+            return [ex.Message];
+        }
+    }
 
     private async Task<int> WaitForStartsAsync(int count, TimeSpan timeout)
     {
