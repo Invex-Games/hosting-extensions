@@ -23,14 +23,17 @@ public static class Program
 
         builder.Services.AddHostedService<Worker>();
 
+        var host = builder.Build();
+
         try
         {
-            builder.Build().Run();
+            host.Run();
         }
         catch (Exception)
         {
-            // .NET 11 rethrows a failed background service from Run; the service has already reported its exit code.
-            return Environment.ExitCode == 0 ? 1 : Environment.ExitCode;
+            // The 11.0 hosting packages (used by the net11.0 build) rethrow a failed background service from Run;
+            // the service has already reported its exit code.
+            return Environment.ExitCode != 0 ? Environment.ExitCode : 1;
         }
 
         return Environment.ExitCode;
