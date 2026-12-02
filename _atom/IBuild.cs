@@ -21,9 +21,20 @@ internal interface IBuild : IWorkflowBuildDefinition,
     IDocFxHelper,
     IWaitForCopilotReview
 {
-    static readonly string[] ProjectsToPack = [Projects.Invex_Extensions_Hosting.Name];
-    static readonly string[] ProjectsToTest = [Projects.Invex_Extensions_Hosting_Tests.Name];
-    static readonly string[] ProjectsToTestFx = [Projects.Invex_Extensions_Hosting_Tests.Name];
+    static readonly string[] ProjectsToPack =
+    [
+        Projects.Invex_Extensions_Hosting.Name, Projects.Invex_Extensions_Hosting_WindowsServices.Name,
+    ];
+
+    static readonly string[] ProjectsToTest =
+    [
+        Projects.Invex_Extensions_Hosting_Tests.Name, Projects.Invex_Extensions_Hosting_WindowsServices_Tests.Name,
+    ];
+
+    static readonly string[] ProjectsToTestFx =
+    [
+        Projects.Invex_Extensions_Hosting_Tests.Name, Projects.Invex_Extensions_Hosting_WindowsServices_Tests.Name,
+    ];
 
     static readonly string[] TestFrameworkNames =
     [
