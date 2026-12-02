@@ -6,6 +6,10 @@
     <PackageTags>windows-service;hosting;generic-host;nssm</PackageTags>
   </PropertyGroup>
 
+  <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0'))">
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
   <!--  Projects-->
   <ItemGroup>
     <ProjectReference Include="..\Invex.Extensions.Hosting\Invex.Extensions.Hosting.csproj" />
