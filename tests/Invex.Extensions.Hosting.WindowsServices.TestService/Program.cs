@@ -47,7 +47,7 @@ internal sealed class Worker(IConfiguration configuration, IHostControl hostCont
         var marker = configuration["marker"];
 
         if (!string.IsNullOrEmpty(marker))
-            File.AppendAllText(marker!, $"started {Environment.CurrentDirectory}{Environment.NewLine}");
+            await AppendAsync(marker!, $"started {Environment.CurrentDirectory}{Environment.NewLine}", stoppingToken);
 
         var mode = configuration["mode"] ?? "run";
 
@@ -64,5 +64,28 @@ internal sealed class Worker(IConfiguration configuration, IHostControl hostCont
             hostControl.StopApplication(3);
         else
             throw new InvalidOperationException("Failing on purpose.");
+    }
+
+    /// <summary>
+    ///     Appends to the marker file, retrying while the test has it open, so that only the failure the mode asks for
+    ///     stops the service.
+    /// </summary>
+    private static async Task AppendAsync(string path, string text, CancellationToken cancellationToken)
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                using var stream = new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite);
+                using var writer = new StreamWriter(stream);
+                await writer.WriteAsync(text);
+
+                return;
+            }
+            catch (IOException) when (attempt < 20)
+            {
+                await Task.Delay(100, cancellationToken);
+            }
+        }
     }
 }
