@@ -226,7 +226,7 @@ public static class WindowsServiceCommands
             if (verb is "install")
                 ServiceValidation.ValidateForInstall(options);
             else
-                ServiceValidation.ValidateServiceName(options.ServiceName, "--name");
+                ServiceValidation.ValidateControlName(options.ServiceName, "--name");
         }
         catch (Exception ex) when (ex is FormatException or ArgumentException)
         {

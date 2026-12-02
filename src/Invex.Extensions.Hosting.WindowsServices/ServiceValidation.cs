@@ -39,6 +39,21 @@ internal static class ServiceValidation
             throw new ArgumentException("Recovery options are required.", nameof(options));
     }
 
+    /// <summary>
+    ///     Checks a name used to find an installed service, which may be its key name or its (longer) display name.
+    /// </summary>
+    internal static void ValidateControlName(string? serviceName, string parameterName)
+    {
+        if (string.IsNullOrWhiteSpace(serviceName))
+            throw new ArgumentException("A service name is required.", parameterName);
+
+        if (serviceName!.Length > 256)
+            throw new ArgumentException("The service name can't be longer than 256 characters.", parameterName);
+    }
+
+    /// <summary>
+    ///     Checks a key name for a service that this package installs or runs.
+    /// </summary>
     internal static void ValidateServiceName(string? serviceName, string parameterName)
     {
         if (string.IsNullOrWhiteSpace(serviceName))

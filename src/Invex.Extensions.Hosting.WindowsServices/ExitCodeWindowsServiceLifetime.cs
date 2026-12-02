@@ -12,7 +12,8 @@ namespace Invex.Extensions.Hosting.WindowsServices;
 ///     error, so Windows never runs the recovery actions. This lifetime reports <see cref="Environment.ExitCode" />
 ///     when it is non-zero (as set by <see cref="IHostControl.StopApplication(int)" />), or 1 when the app stopped itself
 ///     after a <see cref="BackgroundService" /> ended with an exception (including an
-///     <see cref="OperationCanceledException" />) before shutdown began.
+///     <see cref="OperationCanceledException" />) before shutdown began, with the host's default
+///     <see cref="BackgroundServiceExceptionBehavior.StopHost" /> behavior.
 /// </remarks>
 #if NET
 [System.Runtime.Versioning.SupportedOSPlatform("windows")]
@@ -27,6 +28,7 @@ internal sealed class ExitCodeWindowsServiceLifetime(
     : WindowsServiceLifetime(environment, applicationLifetime, loggerFactory, hostOptions, windowsServiceOptions)
 {
     private readonly IHostApplicationLifetime _applicationLifetime = applicationLifetime;
+    private readonly HostOptions _hostOptions = hostOptions.Value;
     private volatile bool _backgroundServiceFailed;
     private CancellationTokenRegistration _stoppingRegistration;
 
@@ -35,7 +37,8 @@ internal sealed class ExitCodeWindowsServiceLifetime(
         // Background services still running when shutdown begins are healthy; any that already ended with an
         // exception are what stopped the host. Their tasks are only told apart reliably at this moment.
         _stoppingRegistration = _applicationLifetime.ApplicationStopping.Register(() =>
-            _backgroundServiceFailed = ServiceExitCode.AnyBackgroundServiceFailed(serviceProvider.GetServices<IHostedService>()));
+            _backgroundServiceFailed = ServiceExitCode.BackgroundServiceStoppedHost(_hostOptions,
+                serviceProvider.GetServices<IHostedService>()));
 
         base.OnStart(args);
     }
@@ -84,6 +87,16 @@ internal static class ServiceExitCode
             ? BackgroundServiceFailed
             : 0;
     }
+
+    /// <summary>
+    ///     Whether a failed background service is what stopped the host: only possible with
+    ///     <see cref="BackgroundServiceExceptionBehavior.StopHost" />. With
+    ///     <see cref="BackgroundServiceExceptionBehavior.Ignore" /> the app keeps running after a failure, so a later
+    ///     stop is not caused by it.
+    /// </summary>
+    public static bool BackgroundServiceStoppedHost(HostOptions hostOptions, IEnumerable<IHostedService> hostedServices) =>
+        hostOptions.BackgroundServiceExceptionBehavior == BackgroundServiceExceptionBehavior.StopHost
+        && AnyBackgroundServiceFailed(hostedServices);
 
     /// <summary>
     ///     Whether any background service has already ended with an exception. The host treats an

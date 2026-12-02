@@ -161,7 +161,7 @@ if (WindowsServiceCommands.TryRun(builder, args, out var exitCode))
 
 builder.Services.AddHostedService<Worker>();
 await builder.Build().RunAsync();
-return 0;
+return Environment.ExitCode;
 ```
 
 ```powershell

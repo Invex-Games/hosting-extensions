@@ -133,4 +133,12 @@ public class ServiceSettingsTests
     [TestCase("bad/name")]
     public void Service_Names_Are_Validated(string? name) =>
         Should.Throw<ArgumentException>(() => ServiceValidation.ValidateServiceName(name, "name"));
+
+    [Test]
+    public void Control_Names_Allow_Display_Names_Up_To_256_Characters()
+    {
+        Should.NotThrow(() => ServiceValidation.ValidateControlName(new string('x', 256), "name"));
+        Should.NotThrow(() => ServiceValidation.ValidateControlName("Worker / Primary", "name"));
+        Should.Throw<ArgumentException>(() => ServiceValidation.ValidateControlName(new string('x', 257), "name"));
+    }
 }
