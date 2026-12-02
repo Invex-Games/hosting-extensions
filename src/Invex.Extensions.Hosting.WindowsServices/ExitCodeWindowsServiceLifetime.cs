@@ -30,15 +30,19 @@ internal sealed class ExitCodeWindowsServiceLifetime(
     private readonly IHostApplicationLifetime _applicationLifetime = applicationLifetime;
     private readonly HostOptions _hostOptions = hostOptions.Value;
     private volatile bool _backgroundServiceFailed;
+    private CancellationTokenRegistration _startedRegistration;
     private CancellationTokenRegistration _stoppingRegistration;
 
     protected override void OnStart(string[] args)
     {
         // Background services still running when shutdown begins are healthy; any that already ended with an
-        // exception are what stopped the host. Their tasks are only told apart reliably at this moment.
-        _stoppingRegistration = _applicationLifetime.ApplicationStopping.Register(() =>
-            _backgroundServiceFailed = ServiceExitCode.BackgroundServiceStoppedHost(_hostOptions,
-                serviceProvider.GetServices<IHostedService>()));
+        // exception are what stopped the host. Cancellation callbacks run newest first, so registering once the app
+        // has started puts this check ahead of the ApplicationStopping callbacks the services registered while
+        // starting, before any of them can end a task as canceled.
+        _startedRegistration = _applicationLifetime.ApplicationStarted.Register(() =>
+            _stoppingRegistration = _applicationLifetime.ApplicationStopping.Register(() =>
+                _backgroundServiceFailed = ServiceExitCode.BackgroundServiceStoppedHost(_hostOptions,
+                    serviceProvider.GetServices<IHostedService>())));
 
         base.OnStart(args);
     }
@@ -61,7 +65,10 @@ internal sealed class ExitCodeWindowsServiceLifetime(
     protected override void Dispose(bool disposing)
     {
         if (disposing)
+        {
+            _startedRegistration.Dispose();
             _stoppingRegistration.Dispose();
+        }
 
         base.Dispose(disposing);
     }
