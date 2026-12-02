@@ -48,7 +48,9 @@ docfx docfx.json
 The test projects target `net10.0`, `net11.0` and `net48`. The libraries target
 `net10.0`, `net11.0` and `netstandard2.0`; code must compile for every library
 target. The Windows service integration tests install, start and remove real services; they run only on Windows
-in an elevated process (as on GitHub's Windows runners) and are ignored elsewhere. Use `#if NET8_0_OR_GREATER` for APIs unavailable on older targets, following the existing
+in an elevated process (as on GitHub's Windows runners) and are ignored elsewhere. The Windows service test
+projects' `net11.0` builds use the 11.0 `Microsoft.Extensions.*` packages (the library itself builds against 10.0), so
+the tests cover both host versions. Use `#if NET8_0_OR_GREATER` for APIs unavailable on older targets, following the existing
 pattern in `ServiceCollectionExtensions.cs`.
 
 After code changes, run ReSharper code cleanup over the solution's C# files. Point `--toolset-path`
@@ -80,6 +82,8 @@ Cleanup honors `.editorconfig` and team-shared `*.DotSettings` automatically.
 - Annotate every new public type with `[PublicAPI]`.
 - In the `net10.0` and `net11.0` builds, annotate DI implementation type parameters with
   `DynamicallyAccessedMembers(PublicConstructors)` for trimming and AOT compatibility.
+- `Invex.Extensions.Hosting.WindowsServices` sets `IsAotCompatible` for `net10.0` and later; keep its trim and AOT
+  analyzer warnings at zero.
 - Keep internal helpers `internal` and preserve the intentionally small public API.
 - Follow existing patterns, formatting, and localization. Add comments only where behavior is not
   clear from the code.

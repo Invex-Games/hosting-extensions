@@ -43,11 +43,26 @@ if (WindowsServiceCommands.TryRun(builder, args, out var exitCode))
     return exitCode;
 
 builder.Services.AddHostedService<Worker>();
-await builder.Build().RunAsync();
+var host = builder.Build();
+
+try
+{
+    await host.RunAsync();
+}
+catch (Exception)
+{
+    // The 11.0 hosting packages rethrow the failure that stopped the app, after logging it.
+    return Environment.ExitCode != 0 ? Environment.ExitCode : 1;
+}
 
 // Keeps an exit code set by IHostControl.StopApplication(code) when run from a console.
 return Environment.ExitCode;
 ```
+
+The `try`/`catch` matters with version 11.0 of the `Microsoft.Extensions.Hosting` packages: when a `BackgroundService`
+fails and stops the host, `Run` and `RunAsync` throw that exception (version 10.0 returns normally). As a service the
+exit code has already been reported by then, so recovery works either way, but catching it avoids an unhandled
+exception and keeps the exit code non-zero when the app runs from a console.
 
 Apps built with `Host.CreateDefaultBuilder` call `UseWindowsServiceIntegration` on the `IHostBuilder` instead, and pass
 that builder to `TryRun`.
@@ -158,6 +173,11 @@ A service has no console, so console output goes nowhere. Two options:
    more than Local Service (nssm used Local System).
 4. Point any stdout/stderr log settings at a file logger instead.
 5. Start it: `myapp service start`.
+
+## Trimming and Native AOT
+
+On .NET 10 and later the package is marked trim- and AOT-compatible (`IsAotCompatible`), so the trim and AOT
+analyzers check it on every build, and publishing with `PublishTrimmed` or `PublishAot` raises no warnings from it.
 
 ## Limits
 

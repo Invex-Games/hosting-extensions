@@ -48,7 +48,18 @@ namespace Invex.Extensions.Hosting.WindowsServices;
 ///             return exitCode;
 ///
 ///         builder.Services.AddHostedService&lt;Worker&gt;();
-///         await builder.Build().RunAsync();
+///         var host = builder.Build();
+///
+///         try
+///         {
+///             await host.RunAsync();
+///         }
+///         catch (Exception)
+///         {
+///             // The 11.0 hosting packages rethrow the failure that stopped the app, after logging it.
+///             return Environment.ExitCode != 0 ? Environment.ExitCode : 1;
+///         }
+///
 ///         return Environment.ExitCode;
 ///     </code>
 /// </example>
