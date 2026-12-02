@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Reflection;
 using Invex.Extensions.Hosting.WindowsServices.Native;
 
 namespace Invex.Extensions.Hosting.WindowsServices;
@@ -148,7 +149,10 @@ public static class WindowsServiceCommands
     /// <summary>
     ///     Runs a service command using the given options, for apps that don't use the host builder extensions.
     /// </summary>
-    /// <param name="options">The service's settings; command-line options override them without changing this object.</param>
+    /// <param name="options">
+    ///     The service's settings; command-line options override them without changing this object. When
+    ///     <see cref="WindowsServiceOptions.EventLogSourceName" /> is not set, the entry assembly's name is registered.
+    /// </param>
     /// <param name="args">The program's command-line arguments.</param>
     /// <param name="exitCode">The command's exit code, or 0 when the arguments are not a service command.</param>
     /// <returns><see langword="true" /> if the arguments were a service command and it ran; the app should exit.</returns>
@@ -180,7 +184,8 @@ public static class WindowsServiceCommands
             return true;
 #endif
 
-        exitCode = Run(options,
+        // Register the event log source the app will log under, as WindowsServiceInstaller.Install(options) does.
+        exitCode = Run(WindowsServiceInstaller.WithDefaultEventLogSource(options, Assembly.GetEntryAssembly()?.GetName().Name),
             args,
             Win32WindowsServiceManager.Instance,
             ServiceCommandLine.CurrentProgram,
