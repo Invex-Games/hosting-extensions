@@ -226,6 +226,23 @@ public class WindowsServiceCommandsTests
     }
 
     [Test]
+    public void Control_Commands_Accept_Long_Display_Names()
+    {
+        // Arrange
+        var displayName = new string('x', 100);
+
+        // Act
+        var exitCode = Run("service", "status", "--name", displayName);
+
+        // Assert
+        exitCode.ShouldBe(0, _error.ToString());
+
+        A
+            .CallTo(() => _manager.GetStatus(displayName))
+            .MustHaveHappenedOnceExactly();
+    }
+
+    [Test]
     public void Control_Commands_Default_To_A_30_Second_Timeout()
     {
         // Act
@@ -277,10 +294,10 @@ public class WindowsServiceCommandsTests
     [TestCase("service", "install", "--name")]
     [TestCase("service", "install", "--name", "a", "--name", "b")]
     [TestCase("service", "start", "--", "x")]
-    [TestCase("service", "start", "--name", @"bad\name")]
+    [TestCase("service", "install", "--name", @"bad\name")]
     [TestCase("service", "start", "stray")]
     [TestCase("service", "instal", "--start", "delayed")]
-    [TestCase("service", "start", "--name", "a123456789b123456789c123456789d123456789e123456789f123456789g123456789h123456789X")]
+    [TestCase("service", "install", "--name", "a123456789b123456789c123456789d123456789e123456789f123456789g123456789h123456789X")]
     [TestCase("service", "install", "--display-name", "x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789x123456789X")]
     public void Invalid_Usage_Returns_2(params string[] args)
     {

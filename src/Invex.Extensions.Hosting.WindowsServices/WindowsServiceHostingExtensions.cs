@@ -49,7 +49,7 @@ namespace Invex.Extensions.Hosting.WindowsServices;
 ///
 ///         builder.Services.AddHostedService&lt;Worker&gt;();
 ///         await builder.Build().RunAsync();
-///         return 0;
+///         return Environment.ExitCode;
 ///     </code>
 /// </example>
 [PublicAPI]

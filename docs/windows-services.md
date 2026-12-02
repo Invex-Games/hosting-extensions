@@ -45,7 +45,8 @@ if (WindowsServiceCommands.TryRun(builder, args, out var exitCode))
 builder.Services.AddHostedService<Worker>();
 await builder.Build().RunAsync();
 
-return 0;
+// Keeps an exit code set by IHostControl.StopApplication(code) when run from a console.
+return Environment.ExitCode;
 ```
 
 Apps built with `Host.CreateDefaultBuilder` call `UseWindowsServiceIntegration` on the `IHostBuilder` instead, and pass

@@ -52,6 +52,27 @@ public class ServiceExitCodeTests
         }
     }
 
+    [Test]
+    public async Task An_Ignored_Failure_Does_Not_Count_As_Stopping_The_Host()
+    {
+        var failed = await StartAsync(new FailingService());
+
+        var options = new HostOptions
+        {
+            BackgroundServiceExceptionBehavior = BackgroundServiceExceptionBehavior.Ignore,
+        };
+
+        ServiceExitCode.BackgroundServiceStoppedHost(options, [failed]).ShouldBeFalse();
+    }
+
+    [Test]
+    public async Task A_Failure_Under_StopHost_Counts_As_Stopping_The_Host()
+    {
+        var failed = await StartAsync(new FailingService());
+
+        ServiceExitCode.BackgroundServiceStoppedHost(new HostOptions(), [failed]).ShouldBeTrue();
+    }
+
     private static async Task<BackgroundService> StartAsync(BackgroundService service)
     {
         await service.StartAsync(CancellationToken.None);

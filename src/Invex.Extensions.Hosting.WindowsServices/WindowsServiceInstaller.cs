@@ -106,7 +106,7 @@ public static class WindowsServiceInstaller
     /// </remarks>
     public static void Uninstall(string serviceName, TimeSpan? timeout = null)
     {
-        ServiceValidation.ValidateServiceName(serviceName, nameof(serviceName));
+        ServiceValidation.ValidateControlName(serviceName, nameof(serviceName));
         Manager.Uninstall(serviceName, timeout ?? DefaultTimeout);
     }
 
@@ -123,7 +123,7 @@ public static class WindowsServiceInstaller
     /// <exception cref="PlatformNotSupportedException">The operating system is not Windows.</exception>
     public static void Start(string serviceName, TimeSpan? timeout = null)
     {
-        ServiceValidation.ValidateServiceName(serviceName, nameof(serviceName));
+        ServiceValidation.ValidateControlName(serviceName, nameof(serviceName));
         Manager.Start(serviceName, timeout ?? DefaultTimeout);
     }
 
@@ -140,7 +140,7 @@ public static class WindowsServiceInstaller
     /// <exception cref="PlatformNotSupportedException">The operating system is not Windows.</exception>
     public static void Stop(string serviceName, TimeSpan? timeout = null)
     {
-        ServiceValidation.ValidateServiceName(serviceName, nameof(serviceName));
+        ServiceValidation.ValidateControlName(serviceName, nameof(serviceName));
         Manager.Stop(serviceName, timeout ?? DefaultTimeout);
     }
 
@@ -153,7 +153,7 @@ public static class WindowsServiceInstaller
     /// <exception cref="PlatformNotSupportedException">The operating system is not Windows.</exception>
     public static ServiceControllerStatus? GetStatus(string serviceName)
     {
-        ServiceValidation.ValidateServiceName(serviceName, nameof(serviceName));
+        ServiceValidation.ValidateControlName(serviceName, nameof(serviceName));
 
         return Manager.GetStatus(serviceName);
     }
