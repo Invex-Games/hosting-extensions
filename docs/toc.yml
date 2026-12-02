@@ -8,3 +8,5 @@
   href: host-control.md
 - name: Cycle Background Service
   href: cycle-background-service.md
+- name: Windows Services
+  href: windows-services.md
