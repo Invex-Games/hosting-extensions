@@ -126,7 +126,9 @@ When the app stops itself, this package reports a non-zero exit code if:
 - something called <xref:Invex.Extensions.Hosting.Control.IHostControl>`.StopApplication(exitCode)` with a non-zero
   code (or otherwise set `Environment.ExitCode`), or
 - a `BackgroundService` ended with an exception, including an `OperationCanceledException` such as an HTTP timeout,
-  and the host stopped because of it (the default `BackgroundServiceExceptionBehavior`).
+  and the host stopped because of it (the default `BackgroundServiceExceptionBehavior`). This covers background
+  services registered with `AddHostedService`, which registers them as singletons; one registered as transient is a
+  new instance each time it's resolved, so its failure can't be seen, and only an exit code set by the app counts.
 
 Microsoft's own lifetime always reports a clean stop in both cases, so without this the service would not be restarted.
 Stopping the service from the Services console or `myapp service stop` reports 0 unless the app set an exit code, so

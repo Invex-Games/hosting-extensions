@@ -53,6 +53,20 @@ public class WindowsServiceCommandsTests
     }
 
     [Test]
+    public void TryRun_Ignores_Other_Arguments_Without_The_Integration()
+    {
+        // Arrange
+        IHostApplicationBuilder builder = Host.CreateApplicationBuilder([]);
+        var hostBuilder = Host.CreateDefaultBuilder();
+
+        // Act + Assert
+        WindowsServiceCommands.TryRun(builder, ["run"], out var exitCode).ShouldBeFalse();
+        exitCode.ShouldBe(0);
+        WindowsServiceCommands.TryRun(hostBuilder, ["run"], out exitCode).ShouldBeFalse();
+        exitCode.ShouldBe(0);
+    }
+
+    [Test]
     public void TryRun_Requires_The_Integration_To_Be_Added()
     {
         // Arrange
