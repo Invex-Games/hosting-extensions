@@ -21,7 +21,8 @@ public sealed class WindowsServiceOptions
 {
     /// <summary>
     ///     The service's key name, used by <c>sc.exe</c>, <c>net start</c> and the install commands. Defaults to the
-    ///     host's application name (normally the entry assembly's name).
+    ///     host's application name (normally the entry assembly's name). At most 80 characters, without <c>/</c> or
+    ///     <c>\</c>.
     /// </summary>
     public string? ServiceName { get; set; }
 

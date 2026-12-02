@@ -91,7 +91,7 @@ public static class WindowsServiceInstaller
     /// <summary>
     ///     Stops a Windows service if it is running, then deletes it.
     /// </summary>
-    /// <param name="serviceName">The service's key name.</param>
+    /// <param name="serviceName">The service's key name or display name.</param>
     /// <param name="timeout">How long to wait for the service to stop; <see langword="null" /> for <see cref="DefaultTimeout" />.</param>
     /// <exception cref="ArgumentException"><paramref name="serviceName" /> is missing or invalid.</exception>
     /// <exception cref="InvalidOperationException">No service with that name is installed.</exception>
@@ -113,11 +113,11 @@ public static class WindowsServiceInstaller
     /// <summary>
     ///     Starts a Windows service and waits until it is running. Does nothing if it is already running.
     /// </summary>
-    /// <param name="serviceName">The service's key name.</param>
+    /// <param name="serviceName">The service's key name or display name.</param>
     /// <param name="timeout">How long to wait; <see langword="null" /> for <see cref="DefaultTimeout" />.</param>
     /// <exception cref="ArgumentException"><paramref name="serviceName" /> is missing or invalid.</exception>
     /// <exception cref="InvalidOperationException">
-    ///     No service with that name is installed, or the service could not be started.
+    ///     No service with that name is installed, the service could not be started, or it stopped while starting.
     /// </exception>
     /// <exception cref="System.ServiceProcess.TimeoutException">The service did not start within the timeout.</exception>
     /// <exception cref="PlatformNotSupportedException">The operating system is not Windows.</exception>
@@ -130,7 +130,7 @@ public static class WindowsServiceInstaller
     /// <summary>
     ///     Stops a Windows service and waits until it has stopped. Does nothing if it is already stopped.
     /// </summary>
-    /// <param name="serviceName">The service's key name.</param>
+    /// <param name="serviceName">The service's key name or display name.</param>
     /// <param name="timeout">How long to wait; <see langword="null" /> for <see cref="DefaultTimeout" />.</param>
     /// <exception cref="ArgumentException"><paramref name="serviceName" /> is missing or invalid.</exception>
     /// <exception cref="InvalidOperationException">
@@ -147,7 +147,7 @@ public static class WindowsServiceInstaller
     /// <summary>
     ///     Gets a Windows service's current state.
     /// </summary>
-    /// <param name="serviceName">The service's key name.</param>
+    /// <param name="serviceName">The service's key name or display name.</param>
     /// <returns>The service's state, or <see langword="null" /> if no service with that name is installed.</returns>
     /// <exception cref="ArgumentException"><paramref name="serviceName" /> is missing or invalid.</exception>
     /// <exception cref="PlatformNotSupportedException">The operating system is not Windows.</exception>

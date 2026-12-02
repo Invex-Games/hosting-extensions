@@ -17,15 +17,15 @@ internal sealed class Win32WindowsServiceManager : IWindowsServiceManager
     {
         var serviceName = options.ServiceName!;
 
-        // Register the event source first: it needs administrator rights the service account usually lacks, and a
-        // failure here leaves nothing behind.
-        if (!string.IsNullOrWhiteSpace(options.EventLogSourceName) && !EventLog.SourceExists(options.EventLogSourceName))
-            EventLog.CreateEventSource(options.EventLogSourceName, "Application");
-
+        // Connect first, so a prompt without administrator rights gets the friendly error.
         var scManager = OpenScManager(ScManagerConnect | ScManagerCreateService, "install a service");
 
         try
         {
+            // Register the event source before creating the service: it needs administrator rights the service
+            // account usually lacks, and a failure here leaves nothing behind.
+            RegisterEventSource(options.EventLogSourceName);
+
             var service = CreateService(scManager,
                 serviceName,
                 string.IsNullOrWhiteSpace(options.DisplayName)
@@ -77,8 +77,8 @@ internal sealed class Win32WindowsServiceManager : IWindowsServiceManager
 
     public void Uninstall(string serviceName, TimeSpan timeout)
     {
-        if (GetStatus(serviceName) is null)
-            throw NotInstalled(serviceName);
+        // ServiceController also accepts display names, but OpenService needs the key name.
+        serviceName = GetKeyName(serviceName) ?? throw NotInstalled(serviceName);
 
         Stop(serviceName, timeout);
 
@@ -129,7 +129,29 @@ internal sealed class Win32WindowsServiceManager : IWindowsServiceManager
         if (controller.Status is not ServiceControllerStatus.StartPending)
             controller.Start();
 
-        controller.WaitForStatus(ServiceControllerStatus.Running, timeout);
+        // Poll rather than WaitForStatus(Running), so a service that exits while starting fails straight away
+        // instead of after the whole timeout.
+        var stopwatch = Stopwatch.StartNew();
+
+        while (true)
+        {
+            controller.Refresh();
+
+            switch (controller.Status)
+            {
+                case ServiceControllerStatus.Running:
+                    return;
+                case ServiceControllerStatus.Stopped:
+                    throw new InvalidOperationException(
+                        $"The service '{serviceName}' stopped while starting. Check the Application event log or the app's logs.");
+            }
+
+            if (stopwatch.Elapsed >= timeout)
+                throw new System.ServiceProcess.TimeoutException(
+                    $"The service '{serviceName}' did not start within {timeout.TotalSeconds:0.#} seconds.");
+
+            Thread.Sleep(250);
+        }
     }
 
     public void Stop(string serviceName, TimeSpan timeout)
@@ -159,6 +181,41 @@ internal sealed class Win32WindowsServiceManager : IWindowsServiceManager
                                                    })
         {
             return null;
+        }
+    }
+
+    private static string? GetKeyName(string serviceName)
+    {
+        using var controller = new ServiceController(serviceName);
+
+        try
+        {
+            return controller.ServiceName;
+        }
+        catch (InvalidOperationException ex) when (ex.InnerException is Win32Exception
+                                                   {
+                                                       NativeErrorCode: ErrorServiceDoesNotExist,
+                                                   })
+        {
+            return null;
+        }
+    }
+
+    private static void RegisterEventSource(string? sourceName)
+    {
+        if (string.IsNullOrWhiteSpace(sourceName))
+            return;
+
+        try
+        {
+            if (!EventLog.SourceExists(sourceName))
+                EventLog.CreateEventSource(sourceName, "Application");
+        }
+        catch (System.Security.SecurityException ex)
+        {
+            throw new UnauthorizedAccessException(
+                $"You need administrator rights to register the event log source '{sourceName}'. Run the command from an elevated prompt.",
+                ex);
         }
     }
 

@@ -11,7 +11,8 @@ namespace Invex.Extensions.Hosting.WindowsServices;
 ///     <see cref="WindowsServiceLifetime" /> always reports a clean stop, even when the app stopped itself because of an
 ///     error, so Windows never runs the recovery actions. This lifetime reports <see cref="Environment.ExitCode" />
 ///     when it is non-zero (as set by <see cref="IHostControl.StopApplication(int)" />), or 1 when the app stopped itself
-///     and a <see cref="BackgroundService" /> failed.
+///     after a <see cref="BackgroundService" /> ended with an exception (including an
+///     <see cref="OperationCanceledException" />) before shutdown began.
 /// </remarks>
 #if NET
 [System.Runtime.Versioning.SupportedOSPlatform("windows")]
@@ -26,6 +27,18 @@ internal sealed class ExitCodeWindowsServiceLifetime(
     : WindowsServiceLifetime(environment, applicationLifetime, loggerFactory, hostOptions, windowsServiceOptions)
 {
     private readonly IHostApplicationLifetime _applicationLifetime = applicationLifetime;
+    private volatile bool _backgroundServiceFailed;
+    private CancellationTokenRegistration _stoppingRegistration;
+
+    protected override void OnStart(string[] args)
+    {
+        // Background services still running when shutdown begins are healthy; any that already ended with an
+        // exception are what stopped the host. Their tasks are only told apart reliably at this moment.
+        _stoppingRegistration = _applicationLifetime.ApplicationStopping.Register(() =>
+            _backgroundServiceFailed = ServiceExitCode.AnyBackgroundServiceFailed(serviceProvider.GetServices<IHostedService>()));
+
+        base.OnStart(args);
+    }
 
     protected override void OnStop()
     {
@@ -35,13 +48,19 @@ internal sealed class ExitCodeWindowsServiceLifetime(
         // Waits for the host to shut down.
         base.OnStop();
 
-        // Read after shutdown, so failures during shutdown count. ServiceBase reports this once OnStop returns.
-        ExitCode = ServiceExitCode.Resolve(Environment.ExitCode,
-            selfInitiated,
-            serviceProvider.GetServices<IHostedService>());
+        // ServiceBase reports this once OnStop returns.
+        ExitCode = ServiceExitCode.Resolve(Environment.ExitCode, selfInitiated, _backgroundServiceFailed);
 
         if (ExitCode != 0 && Environment.ExitCode == 0)
             Environment.ExitCode = ExitCode;
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+            _stoppingRegistration.Dispose();
+
+        base.Dispose(disposing);
     }
 }
 
@@ -56,14 +75,22 @@ internal static class ServiceExitCode
     /// </summary>
     public const int BackgroundServiceFailed = 1;
 
-    public static int Resolve(int environmentExitCode, bool selfInitiated, IEnumerable<IHostedService> hostedServices)
+    public static int Resolve(int environmentExitCode, bool selfInitiated, bool backgroundServiceFailed)
     {
         if (environmentExitCode != 0)
             return environmentExitCode;
 
-        if (selfInitiated && hostedServices.OfType<BackgroundService>().Any(service => service.ExecuteTask is { IsFaulted: true }))
-            return BackgroundServiceFailed;
-
-        return 0;
+        return selfInitiated && backgroundServiceFailed
+            ? BackgroundServiceFailed
+            : 0;
     }
+
+    /// <summary>
+    ///     Whether any background service has already ended with an exception. The host treats an
+    ///     <see cref="OperationCanceledException" /> before shutdown as a failure too, so canceled tasks count.
+    /// </summary>
+    public static bool AnyBackgroundServiceFailed(IEnumerable<IHostedService> hostedServices) =>
+        hostedServices
+            .OfType<BackgroundService>()
+            .Any(service => service.ExecuteTask is { IsFaulted: true } or { IsCanceled: true });
 }
