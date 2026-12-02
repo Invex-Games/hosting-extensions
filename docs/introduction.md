@@ -6,7 +6,7 @@ gaps it fills, when it is (and is not) the right tool, and the ideas behind its 
 
 ## What it is
 
-The generic host and `Microsoft.Extensions.DependencyInjection` cover most application plumbing, but three
+The generic host and `Microsoft.Extensions.DependencyInjection` cover most application plumbing, but a few
 everyday tasks still need hand-written boilerplate. This library packages each of them as a single, tested
 building block:
 
@@ -15,6 +15,7 @@ building block:
 | [Multi-interface registration](multi-interface-registration.md) | Registering one implementation under several service types **without** creating duplicate instances. |
 | [Host control](host-control.md) | Stopping the application gracefully **with a specific process exit code**. |
 | [Cycle background service](cycle-background-service.md) | Running periodic background work on a **fixed, drift-free cadence**. |
+| [Windows services](windows-services.md) | Running, installing and recovering the app as a **Windows service without nssm** (separate `Invex.Extensions.Hosting.WindowsServices` package). |
 
 ## When to use it
 
@@ -44,7 +45,8 @@ building block:
 
 ## Design principles
 
-- **Tiny surface area.** The library exposes exactly four public types. Everything else is internal.
+- **Tiny surface area.** The core package exposes exactly four public types. Everything else is internal. Windows
+  service support lives in its own package, so the core stays cross-platform with a single dependency.
 - **No behavioral surprises.** All extensions compose the standard `Microsoft.Extensions.DependencyInjection`
   and `Microsoft.Extensions.Hosting` primitives; nothing replaces or intercepts host behavior.
 - **Broad compatibility.** Targets `netstandard2.0`, `net10.0` and `net11.0`, so it works in both legacy
@@ -65,4 +67,5 @@ Breaking changes only occur in major releases.
 - [Multi-Interface Registration](multi-interface-registration.md)
 - [Host Control](host-control.md)
 - [Cycle Background Service](cycle-background-service.md)
+- [Windows Services](windows-services.md)
 - [API Reference](../api/index.md)

@@ -1,0 +1,10 @@
+global using System.ComponentModel;
+global using System.Diagnostics;
+global using System.ServiceProcess;
+global using FakeItEasy;
+global using Invex.Extensions.Hosting.Control;
+global using Invex.Extensions.Hosting.WindowsServices.Native;
+global using Invex.RepoUtils.TestUtils;
+global using Microsoft.Extensions.DependencyInjection;
+global using Microsoft.Extensions.Hosting;
+global using Shouldly;

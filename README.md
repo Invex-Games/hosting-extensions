@@ -2,12 +2,21 @@
 
 [![Build](https://github.com/Invex-Games/hosting-extensions/actions/workflows/Build.yml/badge.svg)](https://github.com/Invex-Games/hosting-extensions/actions/workflows/Build.yml)
 [![NuGet](https://img.shields.io/nuget/v/Invex.Extensions.Hosting.svg)](https://www.nuget.org/packages/Invex.Extensions.Hosting)
+[![NuGet WindowsServices](https://img.shields.io/nuget/v/Invex.Extensions.Hosting.WindowsServices.svg?label=nuget%20WindowsServices)](https://www.nuget.org/packages/Invex.Extensions.Hosting.WindowsServices)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Invex-Games/hosting-extensions/blob/main/LICENSE.txt)
 [![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%20Standard%202.0-512BD4.svg)](https://dotnet.microsoft.com/)
 
 Small, dependency-light utilities for
 [`Microsoft.Extensions.Hosting`](https://learn.microsoft.com/dotnet/core/extensions/generic-host) that remove
-the boilerplate around shared-instance registrations, exit codes on shutdown and fixed-rate background work.
+the boilerplate around shared-instance registrations, exit codes on shutdown and fixed-rate background work, plus a
+separate package that runs and installs apps as Windows services without nssm.
+
+## Packages
+
+| Package | What it does |
+|---|---|
+| [`Invex.Extensions.Hosting`](https://www.nuget.org/packages/Invex.Extensions.Hosting) | Shared-instance registrations, host control with exit codes and fixed-cadence background services. Cross-platform. |
+| [`Invex.Extensions.Hosting.WindowsServices`](https://www.nuget.org/packages/Invex.Extensions.Hosting.WindowsServices) | Runs the host as a Windows service, with built-in `service install`, `uninstall`, `start`, `stop` and `status` commands and recovery on failure. |
 
 ## Features
 
@@ -15,6 +24,7 @@ the boilerplate around shared-instance registrations, exit codes on shutdown and
 - **Hosted services you can talk to.** `AddHostedService` overloads make the running hosted service resolvable through its own interfaces.
 - **Host control with exit codes.** Stop the generic host gracefully while setting the process exit code.
 - **Fixed-cadence background services.** Run background work on a monotonic schedule that never drifts and never overlaps.
+- **Windows services without nssm.** Install, start, stop and uninstall the app from its own command line, run it from its own folder, and have Windows restart it when it stops because of an error.
 
 ## Installation
 
@@ -25,6 +35,14 @@ dotnet add package Invex.Extensions.Hosting
 The package targets .NET 10, .NET 11 and .NET Standard 2.0. The .NET Standard build can be consumed by
 compatible runtimes, including .NET Framework 4.8 and older .NET versions. The only runtime dependency is
 `Microsoft.Extensions.Hosting.Abstractions`.
+
+For Windows service support, also add:
+
+```powershell
+dotnet add package Invex.Extensions.Hosting.WindowsServices
+```
+
+It has the same targets and depends on `Microsoft.Extensions.Hosting.WindowsServices`.
 
 ## Quick start
 
@@ -129,6 +147,31 @@ public sealed class MetricsFlusher(IMetricsBuffer buffer) : CycleBackgroundServi
 Cycles are scheduled from the previous *scheduled* start, never overlap, and catch up back-to-back after an
 overrun. See [Cycle Background Service](https://github.com/Invex-Games/hosting-extensions/blob/main/docs/cycle-background-service.md).
 
+### Run as a Windows service
+
+Add the integration and let the program handle its own `service` commands:
+
+```csharp
+var builder = Host.CreateApplicationBuilder(args);
+
+builder.AddWindowsServiceIntegration(options => options.ServiceName = "InvexWorker");
+
+if (WindowsServiceCommands.TryRun(builder, args, out var exitCode))
+    return exitCode;
+
+builder.Services.AddHostedService<Worker>();
+await builder.Build().RunAsync();
+return Environment.ExitCode;
+```
+
+```powershell
+myapp service install --account LocalSystem   # elevated prompt
+myapp service start
+```
+
+Services run as Local Service unless you pick another account, and restart after a failure (one minute, twice) by
+default. See [Windows Services](https://github.com/Invex-Games/hosting-extensions/blob/main/docs/windows-services.md).
+
 ## Documentation
 
 Full documentation: [https://invex-games.github.io/hosting-extensions/](https://invex-games.github.io/hosting-extensions/)
@@ -140,6 +183,7 @@ Full documentation: [https://invex-games.github.io/hosting-extensions/](https://
 | [Multi-Interface Registration](https://github.com/Invex-Games/hosting-extensions/blob/main/docs/multi-interface-registration.md) | Shared-instance DI registrations |
 | [Host Control](https://github.com/Invex-Games/hosting-extensions/blob/main/docs/host-control.md) | Graceful shutdown and exit-code behavior |
 | [Cycle Background Service](https://github.com/Invex-Games/hosting-extensions/blob/main/docs/cycle-background-service.md) | Fixed-cadence scheduling, shutdown and errors |
+| [Windows Services](https://github.com/Invex-Games/hosting-extensions/blob/main/docs/windows-services.md) | Running, installing and recovering the app as a Windows service, and moving from nssm |
 | [API Reference](https://invex-games.github.io/hosting-extensions/api/index.html) | Complete public API |
 
 ## Development
