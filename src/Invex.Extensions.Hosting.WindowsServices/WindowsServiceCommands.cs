@@ -88,12 +88,23 @@ public static class WindowsServiceCommands
     /// <exception cref="ArgumentNullException"><paramref name="builder" /> or <paramref name="args" /> is <see langword="null" />.</exception>
     /// <exception cref="InvalidOperationException">
     ///     <see cref="WindowsServiceHostingExtensions.AddWindowsServiceIntegration(IHostApplicationBuilder, Action{WindowsServiceOptions})" />
-    ///     was not called on <paramref name="builder" />.
+    ///     was not called on <paramref name="builder" />, and <paramref name="args" /> is a service command.
     /// </exception>
     public static bool TryRun(IHostApplicationBuilder builder, string[] args, out int exitCode)
     {
         if (builder is null)
             throw new ArgumentNullException(nameof(builder));
+
+        if (args is null)
+            throw new ArgumentNullException(nameof(args));
+
+        // Other arguments are left to the app, whether or not the integration was added.
+        if (!IsServiceCommand(args))
+        {
+            exitCode = Success;
+
+            return false;
+        }
 
         return TryRun(GetOptions(builder.Properties, nameof(WindowsServiceHostingExtensions.AddWindowsServiceIntegration)),
             args,
@@ -111,12 +122,23 @@ public static class WindowsServiceCommands
     /// <exception cref="ArgumentNullException"><paramref name="hostBuilder" /> or <paramref name="args" /> is <see langword="null" />.</exception>
     /// <exception cref="InvalidOperationException">
     ///     <see cref="WindowsServiceHostingExtensions.UseWindowsServiceIntegration(IHostBuilder, Action{WindowsServiceOptions})" />
-    ///     was not called on <paramref name="hostBuilder" />.
+    ///     was not called on <paramref name="hostBuilder" />, and <paramref name="args" /> is a service command.
     /// </exception>
     public static bool TryRun(IHostBuilder hostBuilder, string[] args, out int exitCode)
     {
         if (hostBuilder is null)
             throw new ArgumentNullException(nameof(hostBuilder));
+
+        if (args is null)
+            throw new ArgumentNullException(nameof(args));
+
+        // Other arguments are left to the app, whether or not the integration was added.
+        if (!IsServiceCommand(args))
+        {
+            exitCode = Success;
+
+            return false;
+        }
 
         return TryRun(GetOptions(hostBuilder.Properties, nameof(WindowsServiceHostingExtensions.UseWindowsServiceIntegration)),
             args,

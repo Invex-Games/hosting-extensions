@@ -1,3 +1,4 @@
+using System.Reflection;
 using Invex.Extensions.Hosting.WindowsServices.Native;
 
 namespace Invex.Extensions.Hosting.WindowsServices;
@@ -51,9 +52,34 @@ public static class WindowsServiceInstaller
     ///         registers <see cref="WindowsServiceOptions.EventLogSourceName" /> as an Application event log source if
     ///         it does not exist. If configuring the new service fails, the service is deleted again.
     ///     </para>
+    ///     <para>
+    ///         When <see cref="WindowsServiceOptions.EventLogSourceName" /> is not set, the entry assembly's name is
+    ///         registered, matching the host's default application name that the integration logs under.
+    ///     </para>
     /// </remarks>
-    public static void Install(WindowsServiceOptions options) =>
-        Install(options, ServiceCommandLine.CurrentProgram());
+    public static void Install(WindowsServiceOptions options)
+    {
+        if (options is null)
+            throw new ArgumentNullException(nameof(options));
+
+        Install(WithDefaultEventLogSource(options, Assembly.GetEntryAssembly()?.GetName().Name),
+            ServiceCommandLine.CurrentProgram());
+    }
+
+    /// <summary>
+    ///     A copy of <paramref name="options" /> with <paramref name="applicationName" /> as the event log source when
+    ///     none is set, so that the service's account doesn't need rights to create the source when it first logs.
+    /// </summary>
+    internal static WindowsServiceOptions WithDefaultEventLogSource(WindowsServiceOptions options, string? applicationName)
+    {
+        if (!string.IsNullOrWhiteSpace(options.EventLogSourceName) || string.IsNullOrWhiteSpace(applicationName))
+            return options;
+
+        var copy = options.Clone();
+        copy.EventLogSourceName = applicationName;
+
+        return copy;
+    }
 
     /// <summary>
     ///     Installs a program as a Windows service.

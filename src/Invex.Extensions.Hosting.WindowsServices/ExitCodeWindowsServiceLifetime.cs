@@ -109,6 +109,10 @@ internal static class ServiceExitCode
     ///     Whether any background service has already ended with an exception. The host treats an
     ///     <see cref="OperationCanceledException" /> before shutdown as a failure too, so canceled tasks count.
     /// </summary>
+    /// <remarks>
+    ///     The host doesn't expose the instances it started, so this resolves them again. That finds the same instances
+    ///     for singleton registrations (what <c>AddHostedService</c> registers), but not for transient ones.
+    /// </remarks>
     public static bool AnyBackgroundServiceFailed(IEnumerable<IHostedService> hostedServices) =>
         hostedServices
             .OfType<BackgroundService>()

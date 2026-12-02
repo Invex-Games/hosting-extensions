@@ -105,6 +105,38 @@ public class ServiceSettingsTests
         options.EventLogSourceName.ShouldBe("App");
     }
 
+    [Test]
+    public void Install_Defaults_The_Event_Log_Source_To_The_Application_Name_On_A_Copy()
+    {
+        // Arrange
+        var options = new WindowsServiceOptions
+        {
+            ServiceName = "Worker",
+        };
+
+        // Act
+        var installed = WindowsServiceInstaller.WithDefaultEventLogSource(options, "WorkerApp");
+
+        // Assert
+        installed.EventLogSourceName.ShouldBe("WorkerApp");
+        installed.ServiceName.ShouldBe("Worker");
+        options.EventLogSourceName.ShouldBeNull();
+    }
+
+    [Test]
+    public void Install_Keeps_A_Configured_Event_Log_Source()
+    {
+        // Arrange
+        var options = new WindowsServiceOptions
+        {
+            ServiceName = "Worker",
+            EventLogSourceName = "Custom",
+        };
+
+        // Act + Assert
+        WindowsServiceInstaller.WithDefaultEventLogSource(options, "WorkerApp").ShouldBeSameAs(options);
+    }
+
     [TestCase(@"C:\app\worker.exe", @"C:\app\worker.exe")]
     [TestCase(@"C:\Program Files\app\worker.exe", @"""C:\Program Files\app\worker.exe""")]
     [TestCase("", @"""""")]
