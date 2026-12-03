@@ -1,0 +1,160 @@
+﻿[
+  {
+    Name: Invex.Extensions.Hosting.WindowsServices.ServiceAccount,
+    Members: [
+      {
+        Name: LocalService
+      },
+      {
+        Name: LocalSystem
+      },
+      {
+        Name: Name
+      },
+      {
+        Name: NetworkService
+      },
+      {
+        Name: Parse
+      },
+      {
+        Name: Password
+      },
+      {
+        Name: ToString
+      },
+      {
+        Name: User
+      }
+    ]
+  },
+  {
+    Name: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery,
+    Members: [
+      {
+        Name: Default
+      },
+      {
+        Name: KeepRestarting
+      },
+      {
+        Name: None
+      },
+      {
+        Name: ResetPeriod
+      },
+      {
+        Name: RestartDelays
+      }
+    ]
+  },
+  {
+    Name: Invex.Extensions.Hosting.WindowsServices.ServiceStartType,
+    Members: [
+      {
+        Name: Automatic
+      },
+      {
+        Name: AutomaticDelayed
+      },
+      {
+        Name: Disabled
+      },
+      {
+        Name: Manual
+      },
+      {
+        Name: value__
+      }
+    ]
+  },
+  {
+    Name: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands,
+    Members: [
+      {
+        Name: CommandName
+      },
+      {
+        Name: IsServiceCommand
+      },
+      {
+        Name: TryRun
+      },
+      {
+        Name: TryRun
+      },
+      {
+        Name: TryRun
+      }
+    ]
+  },
+  {
+    Name: Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions,
+    Members: [
+      {
+        Name: AddWindowsServiceIntegration
+      },
+      {
+        Name: UseWindowsServiceIntegration
+      }
+    ]
+  },
+  {
+    Name: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller,
+    Members: [
+      {
+        Name: DefaultTimeout
+      },
+      {
+        Name: GetStatus
+      },
+      {
+        Name: Install
+      },
+      {
+        Name: Install
+      },
+      {
+        Name: Start
+      },
+      {
+        Name: Stop
+      },
+      {
+        Name: Uninstall
+      }
+    ]
+  },
+  {
+    Name: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions,
+    Members: [
+      {
+        Name: Account
+      },
+      {
+        Name: Arguments
+      },
+      {
+        Name: Dependencies
+      },
+      {
+        Name: Description
+      },
+      {
+        Name: DisplayName
+      },
+      {
+        Name: EventLogSourceName
+      },
+      {
+        Name: Recovery
+      },
+      {
+        Name: ServiceName
+      },
+      {
+        Name: StartType
+      }
+    ]
+  }
+]

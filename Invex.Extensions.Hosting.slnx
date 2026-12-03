@@ -1,9 +1,12 @@
 ﻿<Solution>
   <Folder Name="/src/">
     <Project Path="src/Invex.Extensions.Hosting/Invex.Extensions.Hosting.csproj" />
+    <Project Path="src/Invex.Extensions.Hosting.WindowsServices/Invex.Extensions.Hosting.WindowsServices.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Invex.Extensions.Hosting.Tests/Invex.Extensions.Hosting.Tests.csproj" />
+    <Project Path="tests/Invex.Extensions.Hosting.WindowsServices.TestService/Invex.Extensions.Hosting.WindowsServices.TestService.csproj" />
+    <Project Path="tests/Invex.Extensions.Hosting.WindowsServices.Tests/Invex.Extensions.Hosting.WindowsServices.Tests.csproj" />
   </Folder>
   <Project Path="_atom/_atom.csproj" />
 </Solution>
