@@ -12,6 +12,7 @@
   <!-- The library builds against the 10.0 packages; apps on .NET 11 often move to the 11.0 ones, whose host rethrows a
        failed background service from Run. Test that combination too. -->
   <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="11.0.0" />
   </ItemGroup>
