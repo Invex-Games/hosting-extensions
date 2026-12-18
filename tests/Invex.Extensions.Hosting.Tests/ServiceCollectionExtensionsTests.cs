@@ -70,7 +70,7 @@ public class ServiceCollectionExtensionsTests
     }
 
     [Test]
-    public async Task AddSingleton_WithMultipleInterfaces_DisposesAsyncSharedInstanceOncePerResolvedRegistration()
+    public async Task AddSingleton_WithMultipleInterfaces_DisposesAsyncSharedInstanceOnce()
     {
         // Arrange
         var serviceProvider = new ServiceCollection()
@@ -83,11 +83,11 @@ public class ServiceCollectionExtensionsTests
         await serviceProvider.DisposeAsync();
 
         // Assert
-        implementation.DisposeCount.ShouldBe(6);
+        implementation.DisposeCount.ShouldBe(1);
     }
 
     [Test]
-    public async Task AddScoped_WithMultipleInterfaces_DisposesAsyncSharedInstanceOncePerResolvedRegistration()
+    public async Task AddScoped_WithMultipleInterfaces_DisposesAsyncSharedInstanceOnce()
     {
         // Arrange
         await using var serviceProvider = new ServiceCollection()
@@ -101,11 +101,11 @@ public class ServiceCollectionExtensionsTests
         await scope.DisposeAsync();
 
         // Assert
-        implementation.DisposeCount.ShouldBe(6);
+        implementation.DisposeCount.ShouldBe(1);
     }
 
     [Test]
-    public async Task AddHostedService_WithMultipleInterfaces_DisposesAsyncSharedInstanceOncePerResolvedRegistration()
+    public async Task AddHostedService_WithMultipleInterfaces_DisposesAsyncSharedInstanceOnce()
     {
         // Arrange
         var serviceProvider = new ServiceCollection()
@@ -120,7 +120,7 @@ public class ServiceCollectionExtensionsTests
         await serviceProvider.DisposeAsync();
 
         // Assert
-        implementation.DisposeCount.ShouldBe(7);
+        implementation.DisposeCount.ShouldBe(1);
     }
 
     private static DisposableImplementation ResolveAll(IServiceProvider serviceProvider)
@@ -137,7 +137,7 @@ public class ServiceCollectionExtensionsTests
     }
 
     [Test]
-    public void AddSingleton_WithMultipleInterfaces_DisposesSharedInstanceOncePerResolvedRegistration()
+    public void AddSingleton_WithMultipleInterfaces_DisposesSharedInstanceOnce()
     {
         // Arrange
         var serviceProvider = new ServiceCollection()
@@ -150,9 +150,9 @@ public class ServiceCollectionExtensionsTests
         serviceProvider.Dispose();
 
         // Assert
-        // Microsoft.Extensions.DependencyInjection tracks every disposable a factory returns, so the shared
-        // instance is disposed once for TImplementation and once for each resolved forward (5).
-        implementation.DisposeCount.ShouldBe(6);
+        // Microsoft.Extensions.DependencyInjection 11 disposes each tracked instance once, even when several
+        // forwarded registrations returned it.
+        implementation.DisposeCount.ShouldBe(1);
     }
 
     [Test]
@@ -173,7 +173,7 @@ public class ServiceCollectionExtensionsTests
     }
 
     [Test]
-    public void AddScoped_WithMultipleInterfaces_DisposesSharedInstanceOncePerResolvedRegistration()
+    public void AddScoped_WithMultipleInterfaces_DisposesSharedInstanceOnce()
     {
         // Arrange
         using var serviceProvider = new ServiceCollection()
@@ -187,13 +187,13 @@ public class ServiceCollectionExtensionsTests
         scope.Dispose();
 
         // Assert
-        // Microsoft.Extensions.DependencyInjection tracks every disposable a factory returns, so the shared
-        // instance is disposed once for TImplementation and once for each resolved forward (5).
-        implementation.DisposeCount.ShouldBe(6);
+        // Microsoft.Extensions.DependencyInjection 11 disposes each tracked instance once, even when several
+        // forwarded registrations returned it.
+        implementation.DisposeCount.ShouldBe(1);
     }
 
     [Test]
-    public void AddHostedService_WithMultipleInterfaces_DisposesSharedInstanceOncePerResolvedRegistration()
+    public void AddHostedService_WithMultipleInterfaces_DisposesSharedInstanceOnce()
     {
         // Arrange
         var serviceProvider = new ServiceCollection()
@@ -208,8 +208,8 @@ public class ServiceCollectionExtensionsTests
         serviceProvider.Dispose();
 
         // Assert
-        // TImplementation, the five forwards, and the IHostedService forward each dispose the shared instance.
-        implementation.DisposeCount.ShouldBe(7);
+        // The IHostedService forward also returns the shared instance, which is still disposed only once.
+        implementation.DisposeCount.ShouldBe(1);
     }
 
     [Test]
