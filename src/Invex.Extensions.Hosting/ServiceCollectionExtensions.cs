@@ -1,4 +1,4 @@
-namespace Invex.Extensions.Hosting;
+﻿namespace Invex.Extensions.Hosting;
 
 /// <summary>
 ///     Provides extension methods for <see cref="IServiceCollection" /> that register a single implementation type
@@ -20,11 +20,12 @@ namespace Invex.Extensions.Hosting;
 ///         through its service interfaces.
 ///     </para>
 ///     <para>
-///         The container may dispose the shared instance more than once: it tracks every disposable object returned
-///         by a factory registration, and each forwarded service type is a factory registration. When the provider
-///         (or scope) is disposed, <c>Dispose</c>/<c>DisposeAsync</c> is called once for the <c>TImplementation</c>
-///         registration and once for each forwarded registration that was resolved, so implementations should make
-///         disposal idempotent.
+///         The container owns the shared instance and disposes it when the provider (or scope) is disposed. With
+///         <c>Microsoft.Extensions.DependencyInjection</c> 11 or later, <c>Dispose</c>/<c>DisposeAsync</c> is called
+///         once. Earlier versions track every disposable object a factory registration returns, and each forwarded
+///         service type is a factory registration, so they call it once for the <c>TImplementation</c> registration
+///         and once more for each forwarded registration that was resolved. Implementations should make disposal
+///         idempotent.
 ///     </para>
 ///     <para>
 ///         Registrations are appended unconditionally, like the framework's own <c>AddSingleton</c> and
