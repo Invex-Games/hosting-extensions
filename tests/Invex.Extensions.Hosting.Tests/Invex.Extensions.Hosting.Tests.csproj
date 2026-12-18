@@ -36,7 +36,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <!-- Invex.RepoUtils.TestUtils 3.0.0 brings System.Text.Json 10.0.13 on net48, which has known advisories. -->
+    <!-- Invex.RepoUtils.TestUtils 3.2.0 brings System.Text.Json 10.0.14 on net48, which has known advisories. -->
     <PackageReference Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
 
