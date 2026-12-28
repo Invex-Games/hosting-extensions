@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class WindowsServiceInstaller | Invex.Extensions.Hosting </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class WindowsServiceInstaller | Invex.Extensions.Hosting ">
+      
+      <meta name="description" content="Installs, uninstalls, starts, stops and queries Windows services, replacing nssm install, nssm remove and friends.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Invex-Games/hosting-extensions/new/main/apiSpec/new?filename=Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller.md&amp;value=---%0Auid%3A%20Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/icon.png" alt="Invex.Extensions.Hosting">
+            Invex.Extensions.Hosting
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller">
+
+
+
+  <h1 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller" class="text-break">
+    <span dir="auto">Class WindowsServiceInstaller</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceInstaller.cs/#L21"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Invex</span>.<span class="xref">Extensions</span>.<a class="xref" href="Invex.Extensions.Hosting.html">Hosting</a>.<a class="xref" href="Invex.Extensions.Hosting.WindowsServices.html">WindowsServices</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Invex.Extensions.Hosting.WindowsServices.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Installs, uninstalls, starts, stops and queries Windows services, replacing <code>nssm install</code>,
+<code>nssm remove</code> and friends.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[PublicAPI]
+public static class WindowsServiceInstaller</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">WindowsServiceInstaller</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+
+  <h2 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>
+    The <code>service</code> commands in <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.html">WindowsServiceCommands</a> use this class. Call it directly from
+    setup tools and tests.
+</p>
+<p>
+    Installing and uninstalling need administrator rights; without them these methods throw
+    <span class="xref">System.UnauthorizedAccessException</span>. Every method throws <span class="xref">System.PlatformNotSupportedException</span>
+    on operating systems other than Windows.
+</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_DefaultTimeout_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.DefaultTimeout*" data-overload></a>
+
+  <h3 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_DefaultTimeout" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.DefaultTimeout">
+    <span dir="auto">DefaultTimeout</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceInstaller.cs/#L30"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The timeout the <code>service</code> commands use when waiting for a service to start or stop: 30 seconds.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TimeSpan DefaultTimeout { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TimeSpan</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_GetStatus_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.GetStatus*" data-overload></a>
+
+  <h3 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_GetStatus_System_String_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.GetStatus(System.String)">
+    <span dir="auto">GetStatus(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceInstaller.cs/#L180"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a Windows service's current state.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ServiceControllerStatus? GetStatus(string serviceName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>serviceName</code> <span class="xref">string</span></dt>
+    <dd><p>The service's key name or display name.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ServiceControllerStatus</span>?</dt>
+    <dd><p>The service's state, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> if no service with that name is installed.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ArgumentException</span></dt>
+    <dd><p><code class="paramref">serviceName</code> is missing or invalid.</p>
+</dd>
+    <dt><span class="xref">PlatformNotSupportedException</span></dt>
+    <dd><p>The operating system is not Windows.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Install_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Install*" data-overload></a>
+
+  <h3 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Install_Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Install(Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions)">
+    <span dir="auto">Install(WindowsServiceOptions)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceInstaller.cs/#L60"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Installs the current program as a Windows service.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Install(WindowsServiceOptions options)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>options</code> <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html">WindowsServiceOptions</a></dt>
+    <dd><p>The service to install. <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_ServiceName">ServiceName</a> is required; the other settings
+use their defaults when not set.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Install_Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+    The service runs the program that is running now: its executable, or <code>dotnet</code> and the entry assembly
+    when started with <code>dotnet app.dll</code>, followed by <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Arguments">Arguments</a>.
+</p>
+<p>
+    Besides creating the service, this sets its description, delayed start and recovery options, and
+    registers <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_EventLogSourceName">EventLogSourceName</a> as an Application event log source if
+    it does not exist. If configuring the new service fails, the service is deleted again.
+</p>
+<p>
+    When <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_EventLogSourceName">EventLogSourceName</a> is not set, the entry assembly's name is
+    registered, matching the host's default application name that the integration logs under.
+</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ArgumentNullException</span></dt>
+    <dd><p><code class="paramref">options</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+    <dt><span class="xref">ArgumentException</span></dt>
+    <dd><p>The service name or display name is missing or invalid.</p>
+</dd>
+    <dt><span class="xref">InvalidOperationException</span></dt>
+    <dd><p>A service with the same name is already installed.</p>
+</dd>
+    <dt><span class="xref">UnauthorizedAccessException</span></dt>
+    <dd><p>The caller is not running with administrator rights.</p>
+</dd>
+    <dt><span class="xref">Win32Exception</span></dt>
+    <dd><p>The Service Control Manager rejected the service.</p>
+</dd>
+    <dt><span class="xref">PlatformNotSupportedException</span></dt>
+    <dd><p>The operating system is not Windows.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Install_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Install*" data-overload></a>
+
+  <h3 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Install_Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_System_String_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Install(Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions,System.String)">
+    <span dir="auto">Install(WindowsServiceOptions, string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceInstaller.cs/#L106"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Installs a program as a Windows service.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Install(WindowsServiceOptions options, string executablePath)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>options</code> <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html">WindowsServiceOptions</a></dt>
+    <dd><p>The service to install. <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_ServiceName">ServiceName</a> is required; the other settings
+use their defaults when not set.</p>
+</dd>
+    <dt><code>executablePath</code> <span class="xref">string</span></dt>
+    <dd><p>The full path of the program the service runs.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Install_Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The program is followed by <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Arguments">Arguments</a>. Everything else is as for
+<a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Install_Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_">Install(WindowsServiceOptions)</a>.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ArgumentNullException</span></dt>
+    <dd><p><code class="paramref">options</code> or <code class="paramref">executablePath</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+    <dt><span class="xref">ArgumentException</span></dt>
+    <dd><p>The service name or display name is missing or invalid, or <code class="paramref">executablePath</code> is empty.</p>
+</dd>
+    <dt><span class="xref">InvalidOperationException</span></dt>
+    <dd><p>A service with the same name is already installed.</p>
+</dd>
+    <dt><span class="xref">UnauthorizedAccessException</span></dt>
+    <dd><p>The caller is not running with administrator rights.</p>
+</dd>
+    <dt><span class="xref">Win32Exception</span></dt>
+    <dd><p>The Service Control Manager rejected the service.</p>
+</dd>
+    <dt><span class="xref">PlatformNotSupportedException</span></dt>
+    <dd><p>The operating system is not Windows.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Start_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Start*" data-overload></a>
+
+  <h3 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Start_System_String_System_Nullable_System_TimeSpan__" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Start(System.String,System.Nullable{System.TimeSpan})">
+    <span dir="auto">Start(string, TimeSpan?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceInstaller.cs/#L150"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts a Windows service and waits until it is running. Does nothing if it is already running.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Start(string serviceName, TimeSpan? timeout = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>serviceName</code> <span class="xref">string</span></dt>
+    <dd><p>The service's key name or display name.</p>
+</dd>
+    <dt><code>timeout</code> <span class="xref">TimeSpan</span>?</dt>
+    <dd><p>How long to wait; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_DefaultTimeout">DefaultTimeout</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ArgumentException</span></dt>
+    <dd><p><code class="paramref">serviceName</code> is missing or invalid.</p>
+</dd>
+    <dt><span class="xref">InvalidOperationException</span></dt>
+    <dd><p>No service with that name is installed, the service could not be started, or it stopped while starting.</p>
+</dd>
+    <dt><span class="xref">TimeoutException</span></dt>
+    <dd><p>The service did not start within the timeout.</p>
+</dd>
+    <dt><span class="xref">PlatformNotSupportedException</span></dt>
+    <dd><p>The operating system is not Windows.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Stop_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Stop*" data-overload></a>
+
+  <h3 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Stop_System_String_System_Nullable_System_TimeSpan__" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Stop(System.String,System.Nullable{System.TimeSpan})">
+    <span dir="auto">Stop(string, TimeSpan?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceInstaller.cs/#L167"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stops a Windows service and waits until it has stopped. Does nothing if it is already stopped.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Stop(string serviceName, TimeSpan? timeout = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>serviceName</code> <span class="xref">string</span></dt>
+    <dd><p>The service's key name or display name.</p>
+</dd>
+    <dt><code>timeout</code> <span class="xref">TimeSpan</span>?</dt>
+    <dd><p>How long to wait; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_DefaultTimeout">DefaultTimeout</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ArgumentException</span></dt>
+    <dd><p><code class="paramref">serviceName</code> is missing or invalid.</p>
+</dd>
+    <dt><span class="xref">InvalidOperationException</span></dt>
+    <dd><p>No service with that name is installed, or the service could not be stopped.</p>
+</dd>
+    <dt><span class="xref">TimeoutException</span></dt>
+    <dd><p>The service did not stop within the timeout.</p>
+</dd>
+    <dt><span class="xref">PlatformNotSupportedException</span></dt>
+    <dd><p>The operating system is not Windows.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Uninstall_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Uninstall*" data-overload></a>
+
+  <h3 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Uninstall_System_String_System_Nullable_System_TimeSpan__" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Uninstall(System.String,System.Nullable{System.TimeSpan})">
+    <span dir="auto">Uninstall(string, TimeSpan?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceInstaller.cs/#L133"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stops a Windows service if it is running, then deletes it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Uninstall(string serviceName, TimeSpan? timeout = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>serviceName</code> <span class="xref">string</span></dt>
+    <dd><p>The service's key name or display name.</p>
+</dd>
+    <dt><code>timeout</code> <span class="xref">TimeSpan</span>?</dt>
+    <dd><p>How long to wait for the service to stop; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_DefaultTimeout">DefaultTimeout</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Uninstall_System_String_System_Nullable_System_TimeSpan___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Windows removes the service once every open handle to it is closed, so it can stay listed (for example in an
+open Services console) for a moment. The event log source is left registered, since other installs of the
+same program may share it.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ArgumentException</span></dt>
+    <dd><p><code class="paramref">serviceName</code> is missing or invalid.</p>
+</dd>
+    <dt><span class="xref">InvalidOperationException</span></dt>
+    <dd><p>No service with that name is installed.</p>
+</dd>
+    <dt><span class="xref">TimeoutException</span></dt>
+    <dd><p>The service did not stop within the timeout.</p>
+</dd>
+    <dt><span class="xref">UnauthorizedAccessException</span></dt>
+    <dd><p>The caller is not running with administrator rights.</p>
+</dd>
+    <dt><span class="xref">Win32Exception</span></dt>
+    <dd><p>The Service Control Manager could not delete the service.</p>
+</dd>
+    <dt><span class="xref">PlatformNotSupportedException</span></dt>
+    <dd><p>The operating system is not Windows.</p>
+</dd>
+  </dl>
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceInstaller.cs/#L21" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Invex.Extensions.Hosting · MIT License · Invex Games
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

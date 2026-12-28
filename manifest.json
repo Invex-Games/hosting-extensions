@@ -1,0 +1,369 @@
+{
+  "docfx_version": "2.82.0+313077c44426d596596696a799f0d672bf347920",
+  "source_base_path": "/home/runner/work/hosting-extensions/hosting-extensions",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "LICENSE.txt",
+      "output": {
+        "resource": {
+          "relative_path": "LICENSE.txt"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Invex.Extensions.Hosting.Control.HostControlHostExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Invex.Extensions.Hosting.Control.HostControlHostExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Invex.Extensions.Hosting.Control.HostControlHostExtensions",
+      "Summary": "<p sourcefile=\"api/Invex.Extensions.Hosting.Control.HostControlHostExtensions.yml\" sourcestartlinenumber=\"1\">Provides extension methods for <xref href=\"Microsoft.Extensions.DependencyInjection.IServiceCollection\" data-throw-if-not-resolved=\"false\"></xref> to add host control capabilities.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Invex.Extensions.Hosting.Control.IHostControl.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Invex.Extensions.Hosting.Control.IHostControl.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Invex.Extensions.Hosting.Control.IHostControl",
+      "Summary": "<p sourcefile=\"api/Invex.Extensions.Hosting.Control.IHostControl.yml\" sourcestartlinenumber=\"1\">Provides control over the host application lifetime, extending\n<xref href=\"Microsoft.Extensions.Hosting.IHostApplicationLifetime\" data-throw-if-not-resolved=\"false\"></xref> with the ability to stop the application with a specific exit code.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Invex.Extensions.Hosting.Control.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Invex.Extensions.Hosting.Control.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Invex.Extensions.Hosting.Control",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Invex.Extensions.Hosting.Service.CycleBackgroundService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Invex.Extensions.Hosting.Service.CycleBackgroundService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Invex.Extensions.Hosting.Service.CycleBackgroundService",
+      "Summary": "<p sourcefile=\"api/Invex.Extensions.Hosting.Service.CycleBackgroundService.yml\" sourcestartlinenumber=\"1\">A <xref href=\"Microsoft.Extensions.Hosting.BackgroundService\" data-throw-if-not-resolved=\"false\"></xref> that performs work in fixed-cadence cycles in the background.\nDerived classes specify how often the cycle runs via <xref href=\"Invex.Extensions.Hosting.Service.CycleBackgroundService.CycleCadenceMs\" data-throw-if-not-resolved=\"false\"></xref> and implement the\nper-cycle work in <xref href=\"Invex.Extensions.Hosting.Service.CycleBackgroundService.ExecuteCycleAsync(System.Threading.CancellationToken)\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Invex.Extensions.Hosting.Service.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Invex.Extensions.Hosting.Service.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Invex.Extensions.Hosting.Service",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Invex.Extensions.Hosting.ServiceCollectionExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Invex.Extensions.Hosting.ServiceCollectionExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Invex.Extensions.Hosting.ServiceCollectionExtensions",
+      "Summary": "<p sourcefile=\"api/Invex.Extensions.Hosting.ServiceCollectionExtensions.yml\" sourcestartlinenumber=\"1\">Provides extension methods for <xref href=\"Microsoft.Extensions.DependencyInjection.IServiceCollection\" data-throw-if-not-resolved=\"false\"></xref> that register a single implementation type\nunder multiple service types (&quot;forwarded&quot; registrations) while sharing one instance per lifetime.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Invex.Extensions.Hosting.WindowsServices.ServiceAccount",
+      "Summary": "<p sourcefile=\"api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.yml\" sourcestartlinenumber=\"1\">The account a Windows service runs as.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Invex.Extensions.Hosting.WindowsServices.ServiceRecovery",
+      "Summary": "<p sourcefile=\"api/Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.yml\" sourcestartlinenumber=\"1\">What the Service Control Manager does when a Windows service fails: the recovery options on the service's\nRecovery tab.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Invex.Extensions.Hosting.WindowsServices.ServiceStartType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Invex.Extensions.Hosting.WindowsServices.ServiceStartType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Invex.Extensions.Hosting.WindowsServices.ServiceStartType",
+      "Summary": "<p sourcefile=\"api/Invex.Extensions.Hosting.WindowsServices.ServiceStartType.yml\" sourcestartlinenumber=\"1\">Specifies when the Service Control Manager starts a Windows service.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands",
+      "Summary": "<p sourcefile=\"api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.yml\" sourcestartlinenumber=\"1\">Handles the <code>service</code> commands that install and control the app as a Windows service, replacing\n<code>nssm install</code>, <code>nssm remove</code>, <code>nssm start</code>, <code>nssm stop</code> and <code>nssm status</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions",
+      "Summary": "<p sourcefile=\"api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.yml\" sourcestartlinenumber=\"1\">Lets a Generic Host app run as a Windows service, with the working directory, exit codes and event log set up\nthe way nssm users expect.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller",
+      "Summary": "<p sourcefile=\"api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.yml\" sourcestartlinenumber=\"1\">Installs, uninstalls, starts, stops and queries Windows services, replacing <code>nssm install</code>,\n<code>nssm remove</code> and friends.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions",
+      "Summary": "<p sourcefile=\"api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.yml\" sourcestartlinenumber=\"1\">Describes a Windows service: its name, how it starts, the account it runs as and how it recovers from failures.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Invex.Extensions.Hosting.WindowsServices.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Invex.Extensions.Hosting.WindowsServices.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Invex.Extensions.Hosting.WindowsServices",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Invex.Extensions.Hosting.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Invex.Extensions.Hosting.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Invex.Extensions.Hosting",
+      "Summary": null
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/cycle-background-service.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/cycle-background-service.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/getting-started.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/getting-started.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/host-control.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/host-control.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/introduction.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/introduction.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/multi-interface-registration.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/multi-interface-registration.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "docs/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/toc.html"
+        },
+        ".json": {
+          "relative_path": "docs/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/windows-services.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/windows-services.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/icon.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/icon.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

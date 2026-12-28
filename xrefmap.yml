@@ -1,0 +1,821 @@
+### YamlMime:XRefMap
+sorted: true
+references:
+- uid: Invex.Extensions.Hosting
+  name: Invex.Extensions.Hosting
+  href: api/Invex.Extensions.Hosting.html
+  commentId: N:Invex.Extensions.Hosting
+  fullName: Invex.Extensions.Hosting
+  nameWithType: Invex.Extensions.Hosting
+- uid: Invex.Extensions.Hosting.Control
+  name: Invex.Extensions.Hosting.Control
+  href: api/Invex.Extensions.Hosting.Control.html
+  commentId: N:Invex.Extensions.Hosting.Control
+  fullName: Invex.Extensions.Hosting.Control
+  nameWithType: Invex.Extensions.Hosting.Control
+- uid: Invex.Extensions.Hosting.Control.HostControlHostExtensions
+  name: HostControlHostExtensions
+  href: api/Invex.Extensions.Hosting.Control.HostControlHostExtensions.html
+  commentId: T:Invex.Extensions.Hosting.Control.HostControlHostExtensions
+  fullName: Invex.Extensions.Hosting.Control.HostControlHostExtensions
+  nameWithType: HostControlHostExtensions
+- uid: Invex.Extensions.Hosting.Control.HostControlHostExtensions.AddHostControl(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name: AddHostControl(IServiceCollection)
+  href: api/Invex.Extensions.Hosting.Control.HostControlHostExtensions.html#Invex_Extensions_Hosting_Control_HostControlHostExtensions_AddHostControl_Microsoft_Extensions_DependencyInjection_IServiceCollection_
+  commentId: M:Invex.Extensions.Hosting.Control.HostControlHostExtensions.AddHostControl(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  fullName: Invex.Extensions.Hosting.Control.HostControlHostExtensions.AddHostControl(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  nameWithType: HostControlHostExtensions.AddHostControl(IServiceCollection)
+- uid: Invex.Extensions.Hosting.Control.HostControlHostExtensions.AddHostControl*
+  name: AddHostControl
+  href: api/Invex.Extensions.Hosting.Control.HostControlHostExtensions.html#Invex_Extensions_Hosting_Control_HostControlHostExtensions_AddHostControl_
+  commentId: Overload:Invex.Extensions.Hosting.Control.HostControlHostExtensions.AddHostControl
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.Control.HostControlHostExtensions.AddHostControl
+  nameWithType: HostControlHostExtensions.AddHostControl
+- uid: Invex.Extensions.Hosting.Control.IHostControl
+  name: IHostControl
+  href: api/Invex.Extensions.Hosting.Control.IHostControl.html
+  commentId: T:Invex.Extensions.Hosting.Control.IHostControl
+  fullName: Invex.Extensions.Hosting.Control.IHostControl
+  nameWithType: IHostControl
+- uid: Invex.Extensions.Hosting.Control.IHostControl.StopApplication(System.Int32)
+  name: StopApplication(int)
+  href: api/Invex.Extensions.Hosting.Control.IHostControl.html#Invex_Extensions_Hosting_Control_IHostControl_StopApplication_System_Int32_
+  commentId: M:Invex.Extensions.Hosting.Control.IHostControl.StopApplication(System.Int32)
+  name.vb: StopApplication(Integer)
+  fullName: Invex.Extensions.Hosting.Control.IHostControl.StopApplication(int)
+  fullName.vb: Invex.Extensions.Hosting.Control.IHostControl.StopApplication(Integer)
+  nameWithType: IHostControl.StopApplication(int)
+  nameWithType.vb: IHostControl.StopApplication(Integer)
+- uid: Invex.Extensions.Hosting.Control.IHostControl.StopApplication*
+  name: StopApplication
+  href: api/Invex.Extensions.Hosting.Control.IHostControl.html#Invex_Extensions_Hosting_Control_IHostControl_StopApplication_
+  commentId: Overload:Invex.Extensions.Hosting.Control.IHostControl.StopApplication
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.Control.IHostControl.StopApplication
+  nameWithType: IHostControl.StopApplication
+- uid: Invex.Extensions.Hosting.Service
+  name: Invex.Extensions.Hosting.Service
+  href: api/Invex.Extensions.Hosting.Service.html
+  commentId: N:Invex.Extensions.Hosting.Service
+  fullName: Invex.Extensions.Hosting.Service
+  nameWithType: Invex.Extensions.Hosting.Service
+- uid: Invex.Extensions.Hosting.Service.CycleBackgroundService
+  name: CycleBackgroundService
+  href: api/Invex.Extensions.Hosting.Service.CycleBackgroundService.html
+  commentId: T:Invex.Extensions.Hosting.Service.CycleBackgroundService
+  fullName: Invex.Extensions.Hosting.Service.CycleBackgroundService
+  nameWithType: CycleBackgroundService
+- uid: Invex.Extensions.Hosting.Service.CycleBackgroundService.CycleCadenceMs
+  name: CycleCadenceMs
+  href: api/Invex.Extensions.Hosting.Service.CycleBackgroundService.html#Invex_Extensions_Hosting_Service_CycleBackgroundService_CycleCadenceMs
+  commentId: P:Invex.Extensions.Hosting.Service.CycleBackgroundService.CycleCadenceMs
+  fullName: Invex.Extensions.Hosting.Service.CycleBackgroundService.CycleCadenceMs
+  nameWithType: CycleBackgroundService.CycleCadenceMs
+- uid: Invex.Extensions.Hosting.Service.CycleBackgroundService.CycleCadenceMs*
+  name: CycleCadenceMs
+  href: api/Invex.Extensions.Hosting.Service.CycleBackgroundService.html#Invex_Extensions_Hosting_Service_CycleBackgroundService_CycleCadenceMs_
+  commentId: Overload:Invex.Extensions.Hosting.Service.CycleBackgroundService.CycleCadenceMs
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.Service.CycleBackgroundService.CycleCadenceMs
+  nameWithType: CycleBackgroundService.CycleCadenceMs
+- uid: Invex.Extensions.Hosting.Service.CycleBackgroundService.ExecuteAsync(System.Threading.CancellationToken)
+  name: ExecuteAsync(CancellationToken)
+  href: api/Invex.Extensions.Hosting.Service.CycleBackgroundService.html#Invex_Extensions_Hosting_Service_CycleBackgroundService_ExecuteAsync_System_Threading_CancellationToken_
+  commentId: M:Invex.Extensions.Hosting.Service.CycleBackgroundService.ExecuteAsync(System.Threading.CancellationToken)
+  fullName: Invex.Extensions.Hosting.Service.CycleBackgroundService.ExecuteAsync(System.Threading.CancellationToken)
+  nameWithType: CycleBackgroundService.ExecuteAsync(CancellationToken)
+- uid: Invex.Extensions.Hosting.Service.CycleBackgroundService.ExecuteAsync*
+  name: ExecuteAsync
+  href: api/Invex.Extensions.Hosting.Service.CycleBackgroundService.html#Invex_Extensions_Hosting_Service_CycleBackgroundService_ExecuteAsync_
+  commentId: Overload:Invex.Extensions.Hosting.Service.CycleBackgroundService.ExecuteAsync
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.Service.CycleBackgroundService.ExecuteAsync
+  nameWithType: CycleBackgroundService.ExecuteAsync
+- uid: Invex.Extensions.Hosting.Service.CycleBackgroundService.ExecuteCycleAsync(System.Threading.CancellationToken)
+  name: ExecuteCycleAsync(CancellationToken)
+  href: api/Invex.Extensions.Hosting.Service.CycleBackgroundService.html#Invex_Extensions_Hosting_Service_CycleBackgroundService_ExecuteCycleAsync_System_Threading_CancellationToken_
+  commentId: M:Invex.Extensions.Hosting.Service.CycleBackgroundService.ExecuteCycleAsync(System.Threading.CancellationToken)
+  fullName: Invex.Extensions.Hosting.Service.CycleBackgroundService.ExecuteCycleAsync(System.Threading.CancellationToken)
+  nameWithType: CycleBackgroundService.ExecuteCycleAsync(CancellationToken)
+- uid: Invex.Extensions.Hosting.Service.CycleBackgroundService.ExecuteCycleAsync*
+  name: ExecuteCycleAsync
+  href: api/Invex.Extensions.Hosting.Service.CycleBackgroundService.html#Invex_Extensions_Hosting_Service_CycleBackgroundService_ExecuteCycleAsync_
+  commentId: Overload:Invex.Extensions.Hosting.Service.CycleBackgroundService.ExecuteCycleAsync
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.Service.CycleBackgroundService.ExecuteCycleAsync
+  nameWithType: CycleBackgroundService.ExecuteCycleAsync
+- uid: Invex.Extensions.Hosting.ServiceCollectionExtensions
+  name: ServiceCollectionExtensions
+  href: api/Invex.Extensions.Hosting.ServiceCollectionExtensions.html
+  commentId: T:Invex.Extensions.Hosting.ServiceCollectionExtensions
+  fullName: Invex.Extensions.Hosting.ServiceCollectionExtensions
+  nameWithType: ServiceCollectionExtensions
+- uid: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService*
+  name: AddHostedService
+  href: api/Invex.Extensions.Hosting.ServiceCollectionExtensions.html#Invex_Extensions_Hosting_ServiceCollectionExtensions_AddHostedService_
+  commentId: Overload:Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService
+  nameWithType: ServiceCollectionExtensions.AddHostedService
+- uid: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService``2(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name: AddHostedService<TService, TImplementation>(IServiceCollection)
+  href: api/Invex.Extensions.Hosting.ServiceCollectionExtensions.html#Invex_Extensions_Hosting_ServiceCollectionExtensions_AddHostedService__2_Microsoft_Extensions_DependencyInjection_IServiceCollection_
+  commentId: M:Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService``2(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name.vb: AddHostedService(Of TService, TImplementation)(IServiceCollection)
+  fullName: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService<TService, TImplementation>(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  fullName.vb: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService(Of TService, TImplementation)(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  nameWithType: ServiceCollectionExtensions.AddHostedService<TService, TImplementation>(IServiceCollection)
+  nameWithType.vb: ServiceCollectionExtensions.AddHostedService(Of TService, TImplementation)(IServiceCollection)
+- uid: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService``3(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name: AddHostedService<TService1, TService2, TImplementation>(IServiceCollection)
+  href: api/Invex.Extensions.Hosting.ServiceCollectionExtensions.html#Invex_Extensions_Hosting_ServiceCollectionExtensions_AddHostedService__3_Microsoft_Extensions_DependencyInjection_IServiceCollection_
+  commentId: M:Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService``3(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name.vb: AddHostedService(Of TService1, TService2, TImplementation)(IServiceCollection)
+  fullName: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService<TService1, TService2, TImplementation>(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  fullName.vb: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService(Of TService1, TService2, TImplementation)(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  nameWithType: ServiceCollectionExtensions.AddHostedService<TService1, TService2, TImplementation>(IServiceCollection)
+  nameWithType.vb: ServiceCollectionExtensions.AddHostedService(Of TService1, TService2, TImplementation)(IServiceCollection)
+- uid: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService``4(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name: AddHostedService<TService1, TService2, TService3, TImplementation>(IServiceCollection)
+  href: api/Invex.Extensions.Hosting.ServiceCollectionExtensions.html#Invex_Extensions_Hosting_ServiceCollectionExtensions_AddHostedService__4_Microsoft_Extensions_DependencyInjection_IServiceCollection_
+  commentId: M:Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService``4(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name.vb: AddHostedService(Of TService1, TService2, TService3, TImplementation)(IServiceCollection)
+  fullName: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService<TService1, TService2, TService3, TImplementation>(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  fullName.vb: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService(Of TService1, TService2, TService3, TImplementation)(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  nameWithType: ServiceCollectionExtensions.AddHostedService<TService1, TService2, TService3, TImplementation>(IServiceCollection)
+  nameWithType.vb: ServiceCollectionExtensions.AddHostedService(Of TService1, TService2, TService3, TImplementation)(IServiceCollection)
+- uid: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService``5(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name: AddHostedService<TService1, TService2, TService3, TService4, TImplementation>(IServiceCollection)
+  href: api/Invex.Extensions.Hosting.ServiceCollectionExtensions.html#Invex_Extensions_Hosting_ServiceCollectionExtensions_AddHostedService__5_Microsoft_Extensions_DependencyInjection_IServiceCollection_
+  commentId: M:Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService``5(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name.vb: AddHostedService(Of TService1, TService2, TService3, TService4, TImplementation)(IServiceCollection)
+  fullName: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService<TService1, TService2, TService3, TService4, TImplementation>(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  fullName.vb: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService(Of TService1, TService2, TService3, TService4, TImplementation)(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  nameWithType: ServiceCollectionExtensions.AddHostedService<TService1, TService2, TService3, TService4, TImplementation>(IServiceCollection)
+  nameWithType.vb: ServiceCollectionExtensions.AddHostedService(Of TService1, TService2, TService3, TService4, TImplementation)(IServiceCollection)
+- uid: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService``6(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name: AddHostedService<TService1, TService2, TService3, TService4, TService5, TImplementation>(IServiceCollection)
+  href: api/Invex.Extensions.Hosting.ServiceCollectionExtensions.html#Invex_Extensions_Hosting_ServiceCollectionExtensions_AddHostedService__6_Microsoft_Extensions_DependencyInjection_IServiceCollection_
+  commentId: M:Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService``6(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name.vb: AddHostedService(Of TService1, TService2, TService3, TService4, TService5, TImplementation)(IServiceCollection)
+  fullName: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService<TService1, TService2, TService3, TService4, TService5, TImplementation>(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  fullName.vb: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddHostedService(Of TService1, TService2, TService3, TService4, TService5, TImplementation)(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  nameWithType: ServiceCollectionExtensions.AddHostedService<TService1, TService2, TService3, TService4, TService5, TImplementation>(IServiceCollection)
+  nameWithType.vb: ServiceCollectionExtensions.AddHostedService(Of TService1, TService2, TService3, TService4, TService5, TImplementation)(IServiceCollection)
+- uid: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped*
+  name: AddScoped
+  href: api/Invex.Extensions.Hosting.ServiceCollectionExtensions.html#Invex_Extensions_Hosting_ServiceCollectionExtensions_AddScoped_
+  commentId: Overload:Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped
+  nameWithType: ServiceCollectionExtensions.AddScoped
+- uid: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped``3(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name: AddScoped<TService1, TService2, TImplementation>(IServiceCollection)
+  href: api/Invex.Extensions.Hosting.ServiceCollectionExtensions.html#Invex_Extensions_Hosting_ServiceCollectionExtensions_AddScoped__3_Microsoft_Extensions_DependencyInjection_IServiceCollection_
+  commentId: M:Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped``3(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name.vb: AddScoped(Of TService1, TService2, TImplementation)(IServiceCollection)
+  fullName: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped<TService1, TService2, TImplementation>(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  fullName.vb: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped(Of TService1, TService2, TImplementation)(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  nameWithType: ServiceCollectionExtensions.AddScoped<TService1, TService2, TImplementation>(IServiceCollection)
+  nameWithType.vb: ServiceCollectionExtensions.AddScoped(Of TService1, TService2, TImplementation)(IServiceCollection)
+- uid: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped``4(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name: AddScoped<TService1, TService2, TService3, TImplementation>(IServiceCollection)
+  href: api/Invex.Extensions.Hosting.ServiceCollectionExtensions.html#Invex_Extensions_Hosting_ServiceCollectionExtensions_AddScoped__4_Microsoft_Extensions_DependencyInjection_IServiceCollection_
+  commentId: M:Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped``4(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name.vb: AddScoped(Of TService1, TService2, TService3, TImplementation)(IServiceCollection)
+  fullName: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped<TService1, TService2, TService3, TImplementation>(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  fullName.vb: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped(Of TService1, TService2, TService3, TImplementation)(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  nameWithType: ServiceCollectionExtensions.AddScoped<TService1, TService2, TService3, TImplementation>(IServiceCollection)
+  nameWithType.vb: ServiceCollectionExtensions.AddScoped(Of TService1, TService2, TService3, TImplementation)(IServiceCollection)
+- uid: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped``5(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name: AddScoped<TService1, TService2, TService3, TService4, TImplementation>(IServiceCollection)
+  href: api/Invex.Extensions.Hosting.ServiceCollectionExtensions.html#Invex_Extensions_Hosting_ServiceCollectionExtensions_AddScoped__5_Microsoft_Extensions_DependencyInjection_IServiceCollection_
+  commentId: M:Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped``5(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name.vb: AddScoped(Of TService1, TService2, TService3, TService4, TImplementation)(IServiceCollection)
+  fullName: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped<TService1, TService2, TService3, TService4, TImplementation>(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  fullName.vb: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped(Of TService1, TService2, TService3, TService4, TImplementation)(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  nameWithType: ServiceCollectionExtensions.AddScoped<TService1, TService2, TService3, TService4, TImplementation>(IServiceCollection)
+  nameWithType.vb: ServiceCollectionExtensions.AddScoped(Of TService1, TService2, TService3, TService4, TImplementation)(IServiceCollection)
+- uid: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped``6(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name: AddScoped<TService1, TService2, TService3, TService4, TService5, TImplementation>(IServiceCollection)
+  href: api/Invex.Extensions.Hosting.ServiceCollectionExtensions.html#Invex_Extensions_Hosting_ServiceCollectionExtensions_AddScoped__6_Microsoft_Extensions_DependencyInjection_IServiceCollection_
+  commentId: M:Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped``6(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name.vb: AddScoped(Of TService1, TService2, TService3, TService4, TService5, TImplementation)(IServiceCollection)
+  fullName: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped<TService1, TService2, TService3, TService4, TService5, TImplementation>(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  fullName.vb: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddScoped(Of TService1, TService2, TService3, TService4, TService5, TImplementation)(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  nameWithType: ServiceCollectionExtensions.AddScoped<TService1, TService2, TService3, TService4, TService5, TImplementation>(IServiceCollection)
+  nameWithType.vb: ServiceCollectionExtensions.AddScoped(Of TService1, TService2, TService3, TService4, TService5, TImplementation)(IServiceCollection)
+- uid: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton*
+  name: AddSingleton
+  href: api/Invex.Extensions.Hosting.ServiceCollectionExtensions.html#Invex_Extensions_Hosting_ServiceCollectionExtensions_AddSingleton_
+  commentId: Overload:Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton
+  nameWithType: ServiceCollectionExtensions.AddSingleton
+- uid: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton``3(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name: AddSingleton<TService1, TService2, TImplementation>(IServiceCollection)
+  href: api/Invex.Extensions.Hosting.ServiceCollectionExtensions.html#Invex_Extensions_Hosting_ServiceCollectionExtensions_AddSingleton__3_Microsoft_Extensions_DependencyInjection_IServiceCollection_
+  commentId: M:Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton``3(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name.vb: AddSingleton(Of TService1, TService2, TImplementation)(IServiceCollection)
+  fullName: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton<TService1, TService2, TImplementation>(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  fullName.vb: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton(Of TService1, TService2, TImplementation)(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  nameWithType: ServiceCollectionExtensions.AddSingleton<TService1, TService2, TImplementation>(IServiceCollection)
+  nameWithType.vb: ServiceCollectionExtensions.AddSingleton(Of TService1, TService2, TImplementation)(IServiceCollection)
+- uid: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton``4(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name: AddSingleton<TService1, TService2, TService3, TImplementation>(IServiceCollection)
+  href: api/Invex.Extensions.Hosting.ServiceCollectionExtensions.html#Invex_Extensions_Hosting_ServiceCollectionExtensions_AddSingleton__4_Microsoft_Extensions_DependencyInjection_IServiceCollection_
+  commentId: M:Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton``4(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name.vb: AddSingleton(Of TService1, TService2, TService3, TImplementation)(IServiceCollection)
+  fullName: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton<TService1, TService2, TService3, TImplementation>(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  fullName.vb: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton(Of TService1, TService2, TService3, TImplementation)(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  nameWithType: ServiceCollectionExtensions.AddSingleton<TService1, TService2, TService3, TImplementation>(IServiceCollection)
+  nameWithType.vb: ServiceCollectionExtensions.AddSingleton(Of TService1, TService2, TService3, TImplementation)(IServiceCollection)
+- uid: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton``5(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name: AddSingleton<TService1, TService2, TService3, TService4, TImplementation>(IServiceCollection)
+  href: api/Invex.Extensions.Hosting.ServiceCollectionExtensions.html#Invex_Extensions_Hosting_ServiceCollectionExtensions_AddSingleton__5_Microsoft_Extensions_DependencyInjection_IServiceCollection_
+  commentId: M:Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton``5(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name.vb: AddSingleton(Of TService1, TService2, TService3, TService4, TImplementation)(IServiceCollection)
+  fullName: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton<TService1, TService2, TService3, TService4, TImplementation>(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  fullName.vb: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton(Of TService1, TService2, TService3, TService4, TImplementation)(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  nameWithType: ServiceCollectionExtensions.AddSingleton<TService1, TService2, TService3, TService4, TImplementation>(IServiceCollection)
+  nameWithType.vb: ServiceCollectionExtensions.AddSingleton(Of TService1, TService2, TService3, TService4, TImplementation)(IServiceCollection)
+- uid: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton``6(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name: AddSingleton<TService1, TService2, TService3, TService4, TService5, TImplementation>(IServiceCollection)
+  href: api/Invex.Extensions.Hosting.ServiceCollectionExtensions.html#Invex_Extensions_Hosting_ServiceCollectionExtensions_AddSingleton__6_Microsoft_Extensions_DependencyInjection_IServiceCollection_
+  commentId: M:Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton``6(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  name.vb: AddSingleton(Of TService1, TService2, TService3, TService4, TService5, TImplementation)(IServiceCollection)
+  fullName: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton<TService1, TService2, TService3, TService4, TService5, TImplementation>(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  fullName.vb: Invex.Extensions.Hosting.ServiceCollectionExtensions.AddSingleton(Of TService1, TService2, TService3, TService4, TService5, TImplementation)(Microsoft.Extensions.DependencyInjection.IServiceCollection)
+  nameWithType: ServiceCollectionExtensions.AddSingleton<TService1, TService2, TService3, TService4, TService5, TImplementation>(IServiceCollection)
+  nameWithType.vb: ServiceCollectionExtensions.AddSingleton(Of TService1, TService2, TService3, TService4, TService5, TImplementation)(IServiceCollection)
+- uid: Invex.Extensions.Hosting.WindowsServices
+  name: Invex.Extensions.Hosting.WindowsServices
+  href: api/Invex.Extensions.Hosting.WindowsServices.html
+  commentId: N:Invex.Extensions.Hosting.WindowsServices
+  fullName: Invex.Extensions.Hosting.WindowsServices
+  nameWithType: Invex.Extensions.Hosting.WindowsServices
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceAccount
+  name: ServiceAccount
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html
+  commentId: T:Invex.Extensions.Hosting.WindowsServices.ServiceAccount
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceAccount
+  nameWithType: ServiceAccount
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.LocalService
+  name: LocalService
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html#Invex_Extensions_Hosting_WindowsServices_ServiceAccount_LocalService
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.ServiceAccount.LocalService
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.LocalService
+  nameWithType: ServiceAccount.LocalService
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.LocalService*
+  name: LocalService
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html#Invex_Extensions_Hosting_WindowsServices_ServiceAccount_LocalService_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.ServiceAccount.LocalService
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.LocalService
+  nameWithType: ServiceAccount.LocalService
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.LocalSystem
+  name: LocalSystem
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html#Invex_Extensions_Hosting_WindowsServices_ServiceAccount_LocalSystem
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.ServiceAccount.LocalSystem
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.LocalSystem
+  nameWithType: ServiceAccount.LocalSystem
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.LocalSystem*
+  name: LocalSystem
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html#Invex_Extensions_Hosting_WindowsServices_ServiceAccount_LocalSystem_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.ServiceAccount.LocalSystem
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.LocalSystem
+  nameWithType: ServiceAccount.LocalSystem
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Name
+  name: Name
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html#Invex_Extensions_Hosting_WindowsServices_ServiceAccount_Name
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Name
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Name
+  nameWithType: ServiceAccount.Name
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Name*
+  name: Name
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html#Invex_Extensions_Hosting_WindowsServices_ServiceAccount_Name_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Name
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Name
+  nameWithType: ServiceAccount.Name
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.NetworkService
+  name: NetworkService
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html#Invex_Extensions_Hosting_WindowsServices_ServiceAccount_NetworkService
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.ServiceAccount.NetworkService
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.NetworkService
+  nameWithType: ServiceAccount.NetworkService
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.NetworkService*
+  name: NetworkService
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html#Invex_Extensions_Hosting_WindowsServices_ServiceAccount_NetworkService_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.ServiceAccount.NetworkService
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.NetworkService
+  nameWithType: ServiceAccount.NetworkService
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Parse(System.String,System.String)
+  name: Parse(string, string?)
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html#Invex_Extensions_Hosting_WindowsServices_ServiceAccount_Parse_System_String_System_String_
+  commentId: M:Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Parse(System.String,System.String)
+  name.vb: Parse(String, String)
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Parse(string, string?)
+  fullName.vb: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Parse(String, String)
+  nameWithType: ServiceAccount.Parse(string, string?)
+  nameWithType.vb: ServiceAccount.Parse(String, String)
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Parse*
+  name: Parse
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html#Invex_Extensions_Hosting_WindowsServices_ServiceAccount_Parse_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Parse
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Parse
+  nameWithType: ServiceAccount.Parse
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Password
+  name: Password
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html#Invex_Extensions_Hosting_WindowsServices_ServiceAccount_Password
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Password
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Password
+  nameWithType: ServiceAccount.Password
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Password*
+  name: Password
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html#Invex_Extensions_Hosting_WindowsServices_ServiceAccount_Password_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Password
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.Password
+  nameWithType: ServiceAccount.Password
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.ToString
+  name: ToString()
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html#Invex_Extensions_Hosting_WindowsServices_ServiceAccount_ToString
+  commentId: M:Invex.Extensions.Hosting.WindowsServices.ServiceAccount.ToString
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.ToString()
+  nameWithType: ServiceAccount.ToString()
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.ToString*
+  name: ToString
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html#Invex_Extensions_Hosting_WindowsServices_ServiceAccount_ToString_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.ServiceAccount.ToString
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.ToString
+  nameWithType: ServiceAccount.ToString
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.User(System.String,System.String)
+  name: User(string, string?)
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html#Invex_Extensions_Hosting_WindowsServices_ServiceAccount_User_System_String_System_String_
+  commentId: M:Invex.Extensions.Hosting.WindowsServices.ServiceAccount.User(System.String,System.String)
+  name.vb: User(String, String)
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.User(string, string?)
+  fullName.vb: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.User(String, String)
+  nameWithType: ServiceAccount.User(string, string?)
+  nameWithType.vb: ServiceAccount.User(String, String)
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.User*
+  name: User
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html#Invex_Extensions_Hosting_WindowsServices_ServiceAccount_User_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.ServiceAccount.User
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceAccount.User
+  nameWithType: ServiceAccount.User
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery
+  name: ServiceRecovery
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.html
+  commentId: T:Invex.Extensions.Hosting.WindowsServices.ServiceRecovery
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery
+  nameWithType: ServiceRecovery
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.#ctor(System.Collections.Generic.IEnumerable{System.TimeSpan},System.TimeSpan,System.Boolean)
+  name: ServiceRecovery(IEnumerable<TimeSpan>, TimeSpan, bool)
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.html#Invex_Extensions_Hosting_WindowsServices_ServiceRecovery__ctor_System_Collections_Generic_IEnumerable_System_TimeSpan__System_TimeSpan_System_Boolean_
+  commentId: M:Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.#ctor(System.Collections.Generic.IEnumerable{System.TimeSpan},System.TimeSpan,System.Boolean)
+  name.vb: New(IEnumerable(Of TimeSpan), TimeSpan, Boolean)
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.ServiceRecovery(System.Collections.Generic.IEnumerable<System.TimeSpan>, System.TimeSpan, bool)
+  fullName.vb: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.New(System.Collections.Generic.IEnumerable(Of System.TimeSpan), System.TimeSpan, Boolean)
+  nameWithType: ServiceRecovery.ServiceRecovery(IEnumerable<TimeSpan>, TimeSpan, bool)
+  nameWithType.vb: ServiceRecovery.New(IEnumerable(Of TimeSpan), TimeSpan, Boolean)
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.#ctor*
+  name: ServiceRecovery
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.html#Invex_Extensions_Hosting_WindowsServices_ServiceRecovery__ctor_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.ServiceRecovery
+  fullName.vb: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.New
+  nameWithType: ServiceRecovery.ServiceRecovery
+  nameWithType.vb: ServiceRecovery.New
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.Default
+  name: Default
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.html#Invex_Extensions_Hosting_WindowsServices_ServiceRecovery_Default
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.Default
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.Default
+  nameWithType: ServiceRecovery.Default
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.Default*
+  name: Default
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.html#Invex_Extensions_Hosting_WindowsServices_ServiceRecovery_Default_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.Default
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.Default
+  nameWithType: ServiceRecovery.Default
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.KeepRestarting
+  name: KeepRestarting
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.html#Invex_Extensions_Hosting_WindowsServices_ServiceRecovery_KeepRestarting
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.KeepRestarting
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.KeepRestarting
+  nameWithType: ServiceRecovery.KeepRestarting
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.KeepRestarting*
+  name: KeepRestarting
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.html#Invex_Extensions_Hosting_WindowsServices_ServiceRecovery_KeepRestarting_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.KeepRestarting
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.KeepRestarting
+  nameWithType: ServiceRecovery.KeepRestarting
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.None
+  name: None
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.html#Invex_Extensions_Hosting_WindowsServices_ServiceRecovery_None
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.None
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.None
+  nameWithType: ServiceRecovery.None
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.None*
+  name: None
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.html#Invex_Extensions_Hosting_WindowsServices_ServiceRecovery_None_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.None
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.None
+  nameWithType: ServiceRecovery.None
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.ResetPeriod
+  name: ResetPeriod
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.html#Invex_Extensions_Hosting_WindowsServices_ServiceRecovery_ResetPeriod
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.ResetPeriod
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.ResetPeriod
+  nameWithType: ServiceRecovery.ResetPeriod
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.ResetPeriod*
+  name: ResetPeriod
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.html#Invex_Extensions_Hosting_WindowsServices_ServiceRecovery_ResetPeriod_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.ResetPeriod
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.ResetPeriod
+  nameWithType: ServiceRecovery.ResetPeriod
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.RestartDelays
+  name: RestartDelays
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.html#Invex_Extensions_Hosting_WindowsServices_ServiceRecovery_RestartDelays
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.RestartDelays
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.RestartDelays
+  nameWithType: ServiceRecovery.RestartDelays
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.RestartDelays*
+  name: RestartDelays
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.html#Invex_Extensions_Hosting_WindowsServices_ServiceRecovery_RestartDelays_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.RestartDelays
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.RestartDelays
+  nameWithType: ServiceRecovery.RestartDelays
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceStartType
+  name: ServiceStartType
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceStartType.html
+  commentId: T:Invex.Extensions.Hosting.WindowsServices.ServiceStartType
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceStartType
+  nameWithType: ServiceStartType
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceStartType.Automatic
+  name: Automatic
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceStartType.html#Invex_Extensions_Hosting_WindowsServices_ServiceStartType_Automatic
+  commentId: F:Invex.Extensions.Hosting.WindowsServices.ServiceStartType.Automatic
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceStartType.Automatic
+  nameWithType: ServiceStartType.Automatic
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceStartType.AutomaticDelayed
+  name: AutomaticDelayed
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceStartType.html#Invex_Extensions_Hosting_WindowsServices_ServiceStartType_AutomaticDelayed
+  commentId: F:Invex.Extensions.Hosting.WindowsServices.ServiceStartType.AutomaticDelayed
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceStartType.AutomaticDelayed
+  nameWithType: ServiceStartType.AutomaticDelayed
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceStartType.Disabled
+  name: Disabled
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceStartType.html#Invex_Extensions_Hosting_WindowsServices_ServiceStartType_Disabled
+  commentId: F:Invex.Extensions.Hosting.WindowsServices.ServiceStartType.Disabled
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceStartType.Disabled
+  nameWithType: ServiceStartType.Disabled
+- uid: Invex.Extensions.Hosting.WindowsServices.ServiceStartType.Manual
+  name: Manual
+  href: api/Invex.Extensions.Hosting.WindowsServices.ServiceStartType.html#Invex_Extensions_Hosting_WindowsServices_ServiceStartType_Manual
+  commentId: F:Invex.Extensions.Hosting.WindowsServices.ServiceStartType.Manual
+  fullName: Invex.Extensions.Hosting.WindowsServices.ServiceStartType.Manual
+  nameWithType: ServiceStartType.Manual
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands
+  name: WindowsServiceCommands
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.html
+  commentId: T:Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands
+  nameWithType: WindowsServiceCommands
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.CommandName
+  name: CommandName
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceCommands_CommandName
+  commentId: F:Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.CommandName
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.CommandName
+  nameWithType: WindowsServiceCommands.CommandName
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.IsServiceCommand(System.Collections.Generic.IReadOnlyList{System.String})
+  name: IsServiceCommand(IReadOnlyList<string>?)
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceCommands_IsServiceCommand_System_Collections_Generic_IReadOnlyList_System_String__
+  commentId: M:Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.IsServiceCommand(System.Collections.Generic.IReadOnlyList{System.String})
+  name.vb: IsServiceCommand(IReadOnlyList(Of String))
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.IsServiceCommand(System.Collections.Generic.IReadOnlyList<string>?)
+  fullName.vb: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.IsServiceCommand(System.Collections.Generic.IReadOnlyList(Of String))
+  nameWithType: WindowsServiceCommands.IsServiceCommand(IReadOnlyList<string>?)
+  nameWithType.vb: WindowsServiceCommands.IsServiceCommand(IReadOnlyList(Of String))
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.IsServiceCommand*
+  name: IsServiceCommand
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceCommands_IsServiceCommand_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.IsServiceCommand
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.IsServiceCommand
+  nameWithType: WindowsServiceCommands.IsServiceCommand
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.TryRun(Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions,System.String[],System.Int32@)
+  name: TryRun(WindowsServiceOptions, string[], out int)
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceCommands_TryRun_Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_System_String___System_Int32__
+  commentId: M:Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.TryRun(Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions,System.String[],System.Int32@)
+  name.vb: TryRun(WindowsServiceOptions, String(), Integer)
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.TryRun(Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions, string[], out int)
+  fullName.vb: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.TryRun(Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions, String(), Integer)
+  nameWithType: WindowsServiceCommands.TryRun(WindowsServiceOptions, string[], out int)
+  nameWithType.vb: WindowsServiceCommands.TryRun(WindowsServiceOptions, String(), Integer)
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.TryRun(Microsoft.Extensions.Hosting.IHostApplicationBuilder,System.String[],System.Int32@)
+  name: TryRun(IHostApplicationBuilder, string[], out int)
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceCommands_TryRun_Microsoft_Extensions_Hosting_IHostApplicationBuilder_System_String___System_Int32__
+  commentId: M:Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.TryRun(Microsoft.Extensions.Hosting.IHostApplicationBuilder,System.String[],System.Int32@)
+  name.vb: TryRun(IHostApplicationBuilder, String(), Integer)
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.TryRun(Microsoft.Extensions.Hosting.IHostApplicationBuilder, string[], out int)
+  fullName.vb: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.TryRun(Microsoft.Extensions.Hosting.IHostApplicationBuilder, String(), Integer)
+  nameWithType: WindowsServiceCommands.TryRun(IHostApplicationBuilder, string[], out int)
+  nameWithType.vb: WindowsServiceCommands.TryRun(IHostApplicationBuilder, String(), Integer)
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.TryRun(Microsoft.Extensions.Hosting.IHostBuilder,System.String[],System.Int32@)
+  name: TryRun(IHostBuilder, string[], out int)
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceCommands_TryRun_Microsoft_Extensions_Hosting_IHostBuilder_System_String___System_Int32__
+  commentId: M:Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.TryRun(Microsoft.Extensions.Hosting.IHostBuilder,System.String[],System.Int32@)
+  name.vb: TryRun(IHostBuilder, String(), Integer)
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.TryRun(Microsoft.Extensions.Hosting.IHostBuilder, string[], out int)
+  fullName.vb: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.TryRun(Microsoft.Extensions.Hosting.IHostBuilder, String(), Integer)
+  nameWithType: WindowsServiceCommands.TryRun(IHostBuilder, string[], out int)
+  nameWithType.vb: WindowsServiceCommands.TryRun(IHostBuilder, String(), Integer)
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.TryRun*
+  name: TryRun
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceCommands_TryRun_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.TryRun
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.TryRun
+  nameWithType: WindowsServiceCommands.TryRun
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions
+  name: WindowsServiceHostingExtensions
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.html
+  commentId: T:Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions
+  nameWithType: WindowsServiceHostingExtensions
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.AddWindowsServiceIntegration(Microsoft.Extensions.Hosting.IHostApplicationBuilder,System.Action{Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions})
+  name: AddWindowsServiceIntegration(IHostApplicationBuilder, Action<WindowsServiceOptions>?)
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceHostingExtensions_AddWindowsServiceIntegration_Microsoft_Extensions_Hosting_IHostApplicationBuilder_System_Action_Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions__
+  commentId: M:Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.AddWindowsServiceIntegration(Microsoft.Extensions.Hosting.IHostApplicationBuilder,System.Action{Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions})
+  name.vb: AddWindowsServiceIntegration(IHostApplicationBuilder, Action(Of WindowsServiceOptions))
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.AddWindowsServiceIntegration(Microsoft.Extensions.Hosting.IHostApplicationBuilder, System.Action<Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions>?)
+  fullName.vb: Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.AddWindowsServiceIntegration(Microsoft.Extensions.Hosting.IHostApplicationBuilder, System.Action(Of Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions))
+  nameWithType: WindowsServiceHostingExtensions.AddWindowsServiceIntegration(IHostApplicationBuilder, Action<WindowsServiceOptions>?)
+  nameWithType.vb: WindowsServiceHostingExtensions.AddWindowsServiceIntegration(IHostApplicationBuilder, Action(Of WindowsServiceOptions))
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.AddWindowsServiceIntegration*
+  name: AddWindowsServiceIntegration
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceHostingExtensions_AddWindowsServiceIntegration_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.AddWindowsServiceIntegration
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.AddWindowsServiceIntegration
+  nameWithType: WindowsServiceHostingExtensions.AddWindowsServiceIntegration
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.UseWindowsServiceIntegration(Microsoft.Extensions.Hosting.IHostBuilder,System.Action{Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions})
+  name: UseWindowsServiceIntegration(IHostBuilder, Action<WindowsServiceOptions>?)
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceHostingExtensions_UseWindowsServiceIntegration_Microsoft_Extensions_Hosting_IHostBuilder_System_Action_Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions__
+  commentId: M:Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.UseWindowsServiceIntegration(Microsoft.Extensions.Hosting.IHostBuilder,System.Action{Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions})
+  name.vb: UseWindowsServiceIntegration(IHostBuilder, Action(Of WindowsServiceOptions))
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.UseWindowsServiceIntegration(Microsoft.Extensions.Hosting.IHostBuilder, System.Action<Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions>?)
+  fullName.vb: Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.UseWindowsServiceIntegration(Microsoft.Extensions.Hosting.IHostBuilder, System.Action(Of Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions))
+  nameWithType: WindowsServiceHostingExtensions.UseWindowsServiceIntegration(IHostBuilder, Action<WindowsServiceOptions>?)
+  nameWithType.vb: WindowsServiceHostingExtensions.UseWindowsServiceIntegration(IHostBuilder, Action(Of WindowsServiceOptions))
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.UseWindowsServiceIntegration*
+  name: UseWindowsServiceIntegration
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceHostingExtensions_UseWindowsServiceIntegration_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.UseWindowsServiceIntegration
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.UseWindowsServiceIntegration
+  nameWithType: WindowsServiceHostingExtensions.UseWindowsServiceIntegration
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller
+  name: WindowsServiceInstaller
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html
+  commentId: T:Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller
+  nameWithType: WindowsServiceInstaller
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.DefaultTimeout
+  name: DefaultTimeout
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_DefaultTimeout
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.DefaultTimeout
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.DefaultTimeout
+  nameWithType: WindowsServiceInstaller.DefaultTimeout
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.DefaultTimeout*
+  name: DefaultTimeout
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_DefaultTimeout_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.DefaultTimeout
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.DefaultTimeout
+  nameWithType: WindowsServiceInstaller.DefaultTimeout
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.GetStatus(System.String)
+  name: GetStatus(string)
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_GetStatus_System_String_
+  commentId: M:Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.GetStatus(System.String)
+  name.vb: GetStatus(String)
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.GetStatus(string)
+  fullName.vb: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.GetStatus(String)
+  nameWithType: WindowsServiceInstaller.GetStatus(string)
+  nameWithType.vb: WindowsServiceInstaller.GetStatus(String)
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.GetStatus*
+  name: GetStatus
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_GetStatus_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.GetStatus
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.GetStatus
+  nameWithType: WindowsServiceInstaller.GetStatus
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Install(Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions)
+  name: Install(WindowsServiceOptions)
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Install_Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_
+  commentId: M:Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Install(Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions)
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Install(Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions)
+  nameWithType: WindowsServiceInstaller.Install(WindowsServiceOptions)
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Install(Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions,System.String)
+  name: Install(WindowsServiceOptions, string)
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Install_Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_System_String_
+  commentId: M:Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Install(Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions,System.String)
+  name.vb: Install(WindowsServiceOptions, String)
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Install(Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions, string)
+  fullName.vb: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Install(Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions, String)
+  nameWithType: WindowsServiceInstaller.Install(WindowsServiceOptions, string)
+  nameWithType.vb: WindowsServiceInstaller.Install(WindowsServiceOptions, String)
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Install*
+  name: Install
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Install_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Install
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Install
+  nameWithType: WindowsServiceInstaller.Install
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Start(System.String,System.Nullable{System.TimeSpan})
+  name: Start(string, TimeSpan?)
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Start_System_String_System_Nullable_System_TimeSpan__
+  commentId: M:Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Start(System.String,System.Nullable{System.TimeSpan})
+  name.vb: Start(String, TimeSpan?)
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Start(string, System.TimeSpan?)
+  fullName.vb: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Start(String, System.TimeSpan?)
+  nameWithType: WindowsServiceInstaller.Start(string, TimeSpan?)
+  nameWithType.vb: WindowsServiceInstaller.Start(String, TimeSpan?)
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Start*
+  name: Start
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Start_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Start
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Start
+  nameWithType: WindowsServiceInstaller.Start
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Stop(System.String,System.Nullable{System.TimeSpan})
+  name: Stop(string, TimeSpan?)
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Stop_System_String_System_Nullable_System_TimeSpan__
+  commentId: M:Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Stop(System.String,System.Nullable{System.TimeSpan})
+  name.vb: Stop(String, TimeSpan?)
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Stop(string, System.TimeSpan?)
+  fullName.vb: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Stop(String, System.TimeSpan?)
+  nameWithType: WindowsServiceInstaller.Stop(string, TimeSpan?)
+  nameWithType.vb: WindowsServiceInstaller.Stop(String, TimeSpan?)
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Stop*
+  name: Stop
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Stop_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Stop
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Stop
+  nameWithType: WindowsServiceInstaller.Stop
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Uninstall(System.String,System.Nullable{System.TimeSpan})
+  name: Uninstall(string, TimeSpan?)
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Uninstall_System_String_System_Nullable_System_TimeSpan__
+  commentId: M:Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Uninstall(System.String,System.Nullable{System.TimeSpan})
+  name.vb: Uninstall(String, TimeSpan?)
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Uninstall(string, System.TimeSpan?)
+  fullName.vb: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Uninstall(String, System.TimeSpan?)
+  nameWithType: WindowsServiceInstaller.Uninstall(string, TimeSpan?)
+  nameWithType.vb: WindowsServiceInstaller.Uninstall(String, TimeSpan?)
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Uninstall*
+  name: Uninstall
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceInstaller_Uninstall_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Uninstall
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.Uninstall
+  nameWithType: WindowsServiceInstaller.Uninstall
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions
+  name: WindowsServiceOptions
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html
+  commentId: T:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions
+  nameWithType: WindowsServiceOptions
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Account
+  name: Account
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Account
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Account
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Account
+  nameWithType: WindowsServiceOptions.Account
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Account*
+  name: Account
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Account_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Account
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Account
+  nameWithType: WindowsServiceOptions.Account
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Arguments
+  name: Arguments
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Arguments
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Arguments
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Arguments
+  nameWithType: WindowsServiceOptions.Arguments
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Arguments*
+  name: Arguments
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Arguments_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Arguments
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Arguments
+  nameWithType: WindowsServiceOptions.Arguments
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Dependencies
+  name: Dependencies
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Dependencies
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Dependencies
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Dependencies
+  nameWithType: WindowsServiceOptions.Dependencies
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Dependencies*
+  name: Dependencies
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Dependencies_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Dependencies
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Dependencies
+  nameWithType: WindowsServiceOptions.Dependencies
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Description
+  name: Description
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Description
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Description
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Description
+  nameWithType: WindowsServiceOptions.Description
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Description*
+  name: Description
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Description_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Description
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Description
+  nameWithType: WindowsServiceOptions.Description
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.DisplayName
+  name: DisplayName
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_DisplayName
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.DisplayName
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.DisplayName
+  nameWithType: WindowsServiceOptions.DisplayName
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.DisplayName*
+  name: DisplayName
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_DisplayName_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.DisplayName
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.DisplayName
+  nameWithType: WindowsServiceOptions.DisplayName
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.EventLogSourceName
+  name: EventLogSourceName
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_EventLogSourceName
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.EventLogSourceName
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.EventLogSourceName
+  nameWithType: WindowsServiceOptions.EventLogSourceName
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.EventLogSourceName*
+  name: EventLogSourceName
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_EventLogSourceName_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.EventLogSourceName
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.EventLogSourceName
+  nameWithType: WindowsServiceOptions.EventLogSourceName
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Recovery
+  name: Recovery
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Recovery
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Recovery
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Recovery
+  nameWithType: WindowsServiceOptions.Recovery
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Recovery*
+  name: Recovery
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Recovery_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Recovery
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Recovery
+  nameWithType: WindowsServiceOptions.Recovery
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.ServiceName
+  name: ServiceName
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_ServiceName
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.ServiceName
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.ServiceName
+  nameWithType: WindowsServiceOptions.ServiceName
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.ServiceName*
+  name: ServiceName
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_ServiceName_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.ServiceName
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.ServiceName
+  nameWithType: WindowsServiceOptions.ServiceName
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.StartType
+  name: StartType
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_StartType
+  commentId: P:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.StartType
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.StartType
+  nameWithType: WindowsServiceOptions.StartType
+- uid: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.StartType*
+  name: StartType
+  href: api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_StartType_
+  commentId: Overload:Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.StartType
+  isSpec: "True"
+  fullName: Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.StartType
+  nameWithType: WindowsServiceOptions.StartType

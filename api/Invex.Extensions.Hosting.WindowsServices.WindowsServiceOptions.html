@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class WindowsServiceOptions | Invex.Extensions.Hosting </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class WindowsServiceOptions | Invex.Extensions.Hosting ">
+      
+      <meta name="description" content="Describes a Windows service: its name, how it starts, the account it runs as and how it recovers from failures.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Invex-Games/hosting-extensions/new/main/apiSpec/new?filename=Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions.md&amp;value=---%0Auid%3A%20Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/icon.png" alt="Invex.Extensions.Hosting">
+            Invex.Extensions.Hosting
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions">
+
+
+
+  <h1 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions" class="text-break">
+    <span dir="auto">Class WindowsServiceOptions</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceOptions.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Invex</span>.<span class="xref">Extensions</span>.<a class="xref" href="Invex.Extensions.Hosting.html">Hosting</a>.<a class="xref" href="Invex.Extensions.Hosting.WindowsServices.html">WindowsServices</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Invex.Extensions.Hosting.WindowsServices.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Describes a Windows service: its name, how it starts, the account it runs as and how it recovers from failures.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[PublicAPI]
+public sealed class WindowsServiceOptions</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">WindowsServiceOptions</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+
+  <h2 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>
+    Configure these once with
+    <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceHostingExtensions_AddWindowsServiceIntegration_Microsoft_Extensions_Hosting_IHostApplicationBuilder_System_Action_Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions__">AddWindowsServiceIntegration(IHostApplicationBuilder, Action&lt;WindowsServiceOptions&gt;?)</a>.
+    The <code>service install</code> command (see <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.html">WindowsServiceCommands</a>) uses them as its defaults, and
+    command-line options override them for a single install.
+</p>
+<p>
+    Only <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_ServiceName">ServiceName</a> and <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_EventLogSourceName">EventLogSourceName</a> matter while the service runs; the
+    rest are applied when the service is installed. A service that runs in its own process does not need its
+    name to match the installed name, so one program can be installed several times under different names.
+</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Account_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Account*" data-overload></a>
+
+  <h3 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Account" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Account">
+    <span dir="auto">Account</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceOptions.cs/#L47"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The account the service runs as. Defaults to <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html#Invex_Extensions_Hosting_WindowsServices_ServiceAccount_LocalService">LocalService</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ServiceAccount Account { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Invex.Extensions.Hosting.WindowsServices.ServiceAccount.html">ServiceAccount</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Arguments_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Arguments*" data-overload></a>
+
+  <h3 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Arguments" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Arguments">
+    <span dir="auto">Arguments</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceOptions.cs/#L63"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Extra command-line arguments the Service Control Manager passes to the program when it starts the service.
+Empty by default.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IList&lt;string&gt; Arguments { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Dependencies_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Dependencies*" data-overload></a>
+
+  <h3 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Dependencies" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Dependencies">
+    <span dir="auto">Dependencies</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceOptions.cs/#L57"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The key names of services that must be running before this service starts. Empty by default.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IList&lt;string&gt; Dependencies { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IList</span>&lt;<span class="xref">string</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Description_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Description*" data-overload></a>
+
+  <h3 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Description" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Description">
+    <span dir="auto">Description</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceOptions.cs/#L37"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The description shown in the Services console, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for none.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Description { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_DisplayName_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.DisplayName*" data-overload></a>
+
+  <h3 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_DisplayName" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.DisplayName">
+    <span dir="auto">DisplayName</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceOptions.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The name shown in the Services console. Defaults to <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_ServiceName">ServiceName</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? DisplayName { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_EventLogSourceName_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.EventLogSourceName*" data-overload></a>
+
+  <h3 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_EventLogSourceName" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.EventLogSourceName">
+    <span dir="auto">EventLogSourceName</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceOptions.cs/#L70"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The Windows Event Log source the service logs under. Defaults to the host's application name, which is
+what <code>UseWindowsService</code> uses. The install command registers the source, because creating it needs
+administrator rights the service account usually lacks.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? EventLogSourceName { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Recovery_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Recovery*" data-overload></a>
+
+  <h3 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_Recovery" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.Recovery">
+    <span dir="auto">Recovery</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceOptions.cs/#L52"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>What to do when the service fails. Defaults to <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.html#Invex_Extensions_Hosting_WindowsServices_ServiceRecovery_Default">Default</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ServiceRecovery Recovery { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.html">ServiceRecovery</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_ServiceName_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.ServiceName*" data-overload></a>
+
+  <h3 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_ServiceName" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.ServiceName">
+    <span dir="auto">ServiceName</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceOptions.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The service's key name, used by <code>sc.exe</code>, <code>net start</code> and the install commands. Defaults to the
+host's application name (normally the entry assembly's name). At most 80 characters, without <code>/</code> or
+<code>&lt;/code&gt;.</code></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? ServiceName { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">string</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_StartType_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.StartType*" data-overload></a>
+
+  <h3 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_StartType" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.StartType">
+    <span dir="auto">StartType</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceOptions.cs/#L42"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>When the service starts. Defaults to <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.ServiceStartType.html#Invex_Extensions_Hosting_WindowsServices_ServiceStartType_Automatic">Automatic</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ServiceStartType StartType { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Invex.Extensions.Hosting.WindowsServices.ServiceStartType.html">ServiceStartType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceOptions.cs/#L19" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Invex.Extensions.Hosting · MIT License · Invex Games
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

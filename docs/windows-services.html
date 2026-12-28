@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Windows Services | Invex.Extensions.Hosting </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Windows Services | Invex.Extensions.Hosting ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Invex-Games/hosting-extensions/blob/main/docs/windows-services.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/icon.png" alt="Invex.Extensions.Hosting">
+            Invex.Extensions.Hosting
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="windows-services">Windows Services</h1>
+
+<p>The <code>Invex.Extensions.Hosting.WindowsServices</code> package runs a Generic Host app as a Windows service and installs it,
+without nssm. This page covers setup, the <code>service</code> commands, recovery, logging and moving an existing nssm service
+over.</p>
+<h2 id="what-it-adds">What it adds</h2>
+<p>Microsoft's <code>Microsoft.Extensions.Hosting.WindowsServices</code> already connects the host to the Service Control Manager on
+.NET Framework 4.6.2 and later and on modern .NET. This package builds on it and adds the parts nssm used to provide:</p>
+<table>
+<thead>
+<tr>
+<th>nssm</th>
+<th>This package</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nssm install</code>, <code>remove</code>, <code>start</code>, <code>stop</code>, <code>status</code></td>
+<td><code>myapp service install</code>, <code>uninstall</code>, <code>start</code>, <code>stop</code>, <code>status</code></td>
+</tr>
+<tr>
+<td>AppDirectory</td>
+<td>The working directory is set to the program's folder, not <code>C:\Windows\System32</code></td>
+</tr>
+<tr>
+<td>Restart when the app exits</td>
+<td>Windows recovery options, plus a non-zero exit code when the app stops itself because of an error</td>
+</tr>
+<tr>
+<td>Display name, description, start type, account, dependencies</td>
+<td>Set in code, overridable on the command line</td>
+</tr>
+<tr>
+<td>stdout/stderr to rotating files</td>
+<td>Use a file logger such as <code>Invex.Extensions.Logging.File</code>; the Windows event log works too</td>
+</tr>
+</tbody>
+</table>
+<p>The same program still runs normally from a console: nothing changes unless Windows started it as a service.</p>
+<h2 id="setup">Setup</h2>
+<pre><code class="lang-powershell">dotnet add package Invex.Extensions.Hosting.WindowsServices
+</code></pre>
+<pre><code class="lang-csharp">using Invex.Extensions.Hosting.WindowsServices;
+using Microsoft.Extensions.Hosting;
+
+var builder = Host.CreateApplicationBuilder(args);
+
+builder.AddWindowsServiceIntegration(options =&gt;
+{
+    options.ServiceName = &quot;InvexWorker&quot;;
+    options.DisplayName = &quot;Invex Worker&quot;;
+    options.Description = &quot;Processes the work queue.&quot;;
+});
+
+// &quot;myapp service ...&quot; runs the command and exits; anything else starts the app.
+if (WindowsServiceCommands.TryRun(builder, args, out var exitCode))
+    return exitCode;
+
+builder.Services.AddHostedService&lt;Worker&gt;();
+var host = builder.Build();
+
+try
+{
+    await host.RunAsync();
+}
+catch (Exception)
+{
+    // The 11.0 hosting packages rethrow the failure that stopped the app, after logging it.
+    return Environment.ExitCode != 0 ? Environment.ExitCode : 1;
+}
+
+// Keeps an exit code set by IHostControl.StopApplication(code) when run from a console.
+return Environment.ExitCode;
+</code></pre>
+<p>The <code>try</code>/<code>catch</code> matters with version 11.0 of the <code>Microsoft.Extensions.Hosting</code> packages: when a <code>BackgroundService</code>
+fails and stops the host, <code>Run</code> and <code>RunAsync</code> throw that exception (version 10.0 returns normally). As a service the
+exit code has already been reported by then, so recovery works either way, but catching it avoids an unhandled
+exception and keeps the exit code non-zero when the app runs from a console.</p>
+<p>Apps built with <code>Host.CreateDefaultBuilder</code> call <code>UseWindowsServiceIntegration</code> on the <code>IHostBuilder</code> instead, and pass
+that builder to <code>TryRun</code>.</p>
+<p><a class="xref" href="../api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceHostingExtensions_AddWindowsServiceIntegration_">AddWindowsServiceIntegration</a> also
+registers <a class="xref" href="../api/Invex.Extensions.Hosting.Control.IHostControl.html">IHostControl</a>, so components can stop the service with an exit code.</p>
+<h2 id="settings">Settings</h2>
+<p><a class="xref" href="../api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html">WindowsServiceOptions</a> holds the settings, and the install command uses
+them as its defaults:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Command-line override</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ServiceName</code></td>
+<td>The application name (normally the entry assembly's name); at most 80 characters</td>
+<td><code>--name</code></td>
+</tr>
+<tr>
+<td><code>DisplayName</code></td>
+<td><code>ServiceName</code></td>
+<td><code>--display-name</code></td>
+</tr>
+<tr>
+<td><code>Description</code></td>
+<td>None</td>
+<td><code>--description</code></td>
+</tr>
+<tr>
+<td><code>StartType</code></td>
+<td><code>Automatic</code></td>
+<td><code>--start automatic\|delayed\|manual\|disabled</code></td>
+</tr>
+<tr>
+<td><code>Account</code></td>
+<td><code>ServiceAccount.LocalService</code></td>
+<td><code>--account</code>, <code>--password</code></td>
+</tr>
+<tr>
+<td><code>Recovery</code></td>
+<td>Restart after 1 minute, twice, then stay stopped; reset after a day</td>
+<td><code>--recovery</code>, <code>--recovery-reset</code>, <code>--keep-restarting</code></td>
+</tr>
+<tr>
+<td><code>Dependencies</code></td>
+<td>None</td>
+<td><code>--depends-on</code> (repeatable, added to the configured ones)</td>
+</tr>
+<tr>
+<td><code>Arguments</code></td>
+<td>None</td>
+<td><code>-- &lt;arguments&gt;</code> (replaces the configured ones)</td>
+</tr>
+<tr>
+<td><code>EventLogSourceName</code></td>
+<td>The application name</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p>Only <code>ServiceName</code> and <code>EventLogSourceName</code> matter while the service runs. A service in its own process doesn't need
+its name to match the installed name, so one program can be installed several times with <code>--name</code>.</p>
+<h2 id="commands">Commands</h2>
+<p>Run these from the folder the program is installed in. <code>install</code> and <code>uninstall</code> need an elevated prompt.</p>
+<pre><code class="lang-powershell">myapp service install
+myapp service install --account LocalSystem --start delayed
+myapp service install --name InvexWorker2 --display-name &quot;Invex Worker 2&quot; -- --queue secondary
+myapp service start
+myapp service status
+myapp service stop
+myapp service uninstall
+myapp service help
+</code></pre>
+<p><code>install</code> registers the program that is running: its executable, or <code>dotnet</code> and the app's <code>.dll</code> when it was started
+with <code>dotnet app.dll</code>. Arguments after <code>--</code> are passed to the program each time the service starts. <code>start</code>, <code>stop</code> and
+<code>uninstall</code> wait up to 30 seconds for the service (<code>--timeout &lt;seconds&gt;</code> changes that), and <code>uninstall</code> stops a running
+service first.</p>
+<p>The exit code is 0 on success, 1 when the command failed (for example without administrator rights, or when the
+service is already installed) and 2 for invalid usage.</p>
+<p>Setup tools and tests can call <a class="xref" href="../api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceInstaller.html">WindowsServiceInstaller</a> directly.</p>
+<h2 id="accounts">Accounts</h2>
+<p>New installs run as <strong>Local Service</strong>, the built-in account with the fewest privileges. It cannot write to most
+folders, including <code>Program Files</code>. If the service writes logs or data next to the program, either grant Local
+Service write access to that folder or install with another account:</p>
+<table>
+<thead>
+<tr>
+<th>Account</th>
+<th><code>--account</code></th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local Service</td>
+<td><code>LocalService</code></td>
+<td>Default. Minimal local rights, anonymous on the network</td>
+</tr>
+<tr>
+<td>Network Service</td>
+<td><code>NetworkService</code></td>
+<td>Minimal local rights, the computer's identity on the network</td>
+</tr>
+<tr>
+<td>Local System</td>
+<td><code>LocalSystem</code></td>
+<td>Full local rights; what nssm uses by default</td>
+</tr>
+<tr>
+<td>A user</td>
+<td><code>DOMAIN\user --password &lt;password&gt;</code></td>
+<td>Needs the &quot;Log on as a service&quot; right, which the installer does not grant</td>
+</tr>
+<tr>
+<td>A group managed service account</td>
+<td><code>DOMAIN\name$</code></td>
+<td>No password</td>
+</tr>
+</tbody>
+</table>
+<h2 id="recovery">Recovery</h2>
+<p>The Service Control Manager restarts a failed service according to its recovery options
+(<a class="xref" href="../api/Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.html">ServiceRecovery</a>). A service counts as failed when its process ends
+without reporting that it stopped, or when it stops with a non-zero exit code. The installer turns on the second case
+whenever restarts are configured.</p>
+<p>When the app stops itself, this package reports a non-zero exit code if:</p>
+<ul>
+<li>something called <a class="xref" href="../api/Invex.Extensions.Hosting.Control.IHostControl.html">IHostControl</a><code>.StopApplication(exitCode)</code> with a non-zero
+code (or otherwise set <code>Environment.ExitCode</code>), or</li>
+<li>a <code>BackgroundService</code> ended with an exception, including an <code>OperationCanceledException</code> such as an HTTP timeout,
+and the host stopped because of it (the default <code>BackgroundServiceExceptionBehavior</code>). This covers background
+services registered with <code>AddHostedService</code>, which registers them as singletons; one registered as transient is a
+new instance each time it's resolved, so its failure can't be seen, and only an exit code set by the app counts.</li>
+</ul>
+<p>Microsoft's own lifetime always reports a clean stop in both cases, so without this the service would not be restarted.
+Stopping the service from the Services console or <code>myapp service stop</code> reports 0 unless the app set an exit code, so
+Windows leaves it stopped.</p>
+<pre><code class="lang-powershell">myapp service install --recovery 10,60,300 --keep-restarting   # 10 s, 1 min, then every 5 min
+myapp service install --recovery none
+</code></pre>
+<h2 id="logging">Logging</h2>
+<p>A service has no console, so console output goes nowhere. Two options:</p>
+<ul>
+<li><strong>Files.</strong> Add a file logger, such as <a href="https://www.nuget.org/packages/Invex.Extensions.Logging.File"><code>Invex.Extensions.Logging.File</code></a>,
+which rolls files over by size and time. Relative paths resolve against the program's folder, because the working
+directory is set there. Make sure the service account can write to the log folder.</li>
+<li><strong>The event log.</strong> <code>UseWindowsService</code> adds the Windows event log provider, which logs warnings and errors to the
+Application log under <code>EventLogSourceName</code>. The install command registers that source, since creating it needs
+administrator rights.</li>
+</ul>
+<h2 id="moving-from-nssm">Moving from nssm</h2>
+<ol>
+<li>Add the package and the setup code above, and deploy the new build.</li>
+<li>From an elevated prompt, remove the nssm service: <code>nssm stop &lt;name&gt;</code> then <code>nssm remove &lt;name&gt; confirm</code>.</li>
+<li>Install it again with the same name: <code>myapp service install --name &lt;name&gt;</code>, adding <code>--account</code> if the app needs
+more than Local Service (nssm used Local System).</li>
+<li>Point any stdout/stderr log settings at a file logger instead.</li>
+<li>Start it: <code>myapp service start</code>.</li>
+</ol>
+<h2 id="trimming-and-native-aot">Trimming and Native AOT</h2>
+<p>On .NET 10 and later the package is marked trim- and AOT-compatible (<code>IsAotCompatible</code>), so the trim and AOT
+analyzers check it on every build, and publishing with <code>PublishTrimmed</code> or <code>PublishAot</code> raises no warnings from it.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The program must use this package; unlike nssm it can't wrap an arbitrary executable.</li>
+<li>Windows gives a stopping service about 20 seconds by default before it may kill it. Keep <code>HostOptions.ShutdownTimeout</code>
+within that.</li>
+<li>The installer does not grant &quot;Log on as a service&quot; to user accounts, and does not set per-service environment
+variables.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="host-control.html">Host Control</a>: stop the app with an exit code.</li>
+<li><a href="https://learn.microsoft.com/dotnet/core/extensions/windows-service">Create a Windows Service using BackgroundService</a>
+(Microsoft Learn)</li>
+<li><a class="xref" href="../api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.html">WindowsServiceHostingExtensions</a></li>
+<li><a class="xref" href="../api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.html">WindowsServiceCommands</a></li>
+<li><a class="xref" href="../api/Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html">WindowsServiceOptions</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Invex-Games/hosting-extensions/blob/main/docs/windows-services.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Invex.Extensions.Hosting · MIT License · Invex Games
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

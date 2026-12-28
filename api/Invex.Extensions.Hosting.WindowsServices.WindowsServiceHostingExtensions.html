@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class WindowsServiceHostingExtensions | Invex.Extensions.Hosting </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class WindowsServiceHostingExtensions | Invex.Extensions.Hosting ">
+      
+      <meta name="description" content="Lets a Generic Host app run as a Windows service, with the working directory, exit codes and event log set up the way nssm users expect.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Invex-Games/hosting-extensions/new/main/apiSpec/new?filename=Invex_Extensions_Hosting_WindowsServices_WindowsServiceHostingExtensions.md&amp;value=---%0Auid%3A%20Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/icon.png" alt="Invex.Extensions.Hosting">
+            Invex.Extensions.Hosting
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions">
+
+
+
+  <h1 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceHostingExtensions" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions" class="text-break">
+    <span dir="auto">Class WindowsServiceHostingExtensions</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceHostingExtensions.cs/#L66"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Invex</span>.<span class="xref">Extensions</span>.<a class="xref" href="Invex.Extensions.Hosting.html">Hosting</a>.<a class="xref" href="Invex.Extensions.Hosting.WindowsServices.html">WindowsServices</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Invex.Extensions.Hosting.WindowsServices.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Lets a Generic Host app run as a Windows service, with the working directory, exit codes and event log set up
+the way nssm users expect.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[PublicAPI]
+public static class WindowsServiceHostingExtensions</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">WindowsServiceHostingExtensions</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceHostingExtensions_examples">Examples</h2>
+  <pre><code class="lang-csharp">var builder = Host.CreateApplicationBuilder(args);
+
+builder.AddWindowsServiceIntegration(options =&gt;
+{
+    options.ServiceName = "InvexWorker";
+    options.DisplayName = "Invex Worker";
+    options.Description = "Processes the work queue.";
+});
+
+// Handles "service install", "service uninstall" and the other service commands, then exits.
+if (WindowsServiceCommands.TryRun(builder, args, out var exitCode))
+    return exitCode;
+
+builder.Services.AddHostedService&lt;Worker&gt;();
+var host = builder.Build();
+
+try
+{
+    await host.RunAsync();
+}
+catch (Exception)
+{
+    // The 11.0 hosting packages rethrow the failure that stopped the app, after logging it.
+    return Environment.ExitCode != 0 ? Environment.ExitCode : 1;
+}
+
+return Environment.ExitCode;</code></pre>
+
+
+  <h2 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceHostingExtensions_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>
+    These methods call Microsoft's <code>AddWindowsService</code> / <code>UseWindowsService</code>, which do nothing unless
+    the process was started by the Service Control Manager, so the same program still runs normally from a
+    console. When it does run as a service they also:
+</p>
+<ul><li>
+        set <span class="xref">System.Environment.CurrentDirectory</span> to the program's folder
+        (<span class="xref">System.AppContext.BaseDirectory</span>) instead of <code>C:\Windows\System32</code>, so relative paths
+        work as they did with nssm's AppDirectory;
+    </li><li>
+        report a non-zero exit code to Windows when the app stops itself with
+        <a class="xref" href="Invex.Extensions.Hosting.Control.IHostControl.html#Invex_Extensions_Hosting_Control_IHostControl_StopApplication_System_Int32_">StopApplication(int)</a> or because a <span class="xref">Microsoft.Extensions.Hosting.BackgroundService</span> failed,
+        so the service's recovery options (see <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.ServiceRecovery.html">ServiceRecovery</a>) restart it.
+    </li></ul>
+<p>
+    They always register <a class="xref" href="Invex.Extensions.Hosting.Control.IHostControl.html">IHostControl</a> (unless it is already registered), set the event log
+    source to <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_EventLogSourceName">EventLogSourceName</a>, and store the options for
+    <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceCommands.html">WindowsServiceCommands</a>.
+</p>
+</div>
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceHostingExtensions_AddWindowsServiceIntegration_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.AddWindowsServiceIntegration*" data-overload></a>
+
+  <h3 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceHostingExtensions_AddWindowsServiceIntegration_Microsoft_Extensions_Hosting_IHostApplicationBuilder_System_Action_Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions__" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.AddWindowsServiceIntegration(Microsoft.Extensions.Hosting.IHostApplicationBuilder,System.Action{Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions})">
+    <span dir="auto">AddWindowsServiceIntegration(IHostApplicationBuilder, Action&lt;WindowsServiceOptions&gt;?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceHostingExtensions.cs/#L86"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds Windows service support to a host built with <code>Host.CreateApplicationBuilder</code> or a similar builder.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IHostApplicationBuilder AddWindowsServiceIntegration(this IHostApplicationBuilder builder, Action&lt;WindowsServiceOptions&gt;? configure = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>builder</code> <span class="xref">IHostApplicationBuilder</span></dt>
+    <dd><p>The host builder.</p>
+</dd>
+    <dt><code>configure</code> <span class="xref">Action</span>&lt;<a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html">WindowsServiceOptions</a>&gt;</dt>
+    <dd><p>Configures the service, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> to use the defaults.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IHostApplicationBuilder</span></dt>
+    <dd><p><code class="paramref">builder</code>, so further calls can be chained.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceHostingExtensions_AddWindowsServiceIntegration_Microsoft_Extensions_Hosting_IHostApplicationBuilder_System_Action_Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Unset names default to <span class="xref">Microsoft.Extensions.Hosting.IHostEnvironment.ApplicationName</span>. Call this once; a second call
+replaces the options the service commands use.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ArgumentNullException</span></dt>
+    <dd><p><code class="paramref">builder</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+    <dt><span class="xref">ArgumentException</span></dt>
+    <dd><p>The configured <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_ServiceName">ServiceName</a> is longer than 80 characters or contains
+<code>/</code> or <code>&lt;/code&gt;.</code></p>
+</dd>
+  </dl>
+
+
+
+  <a id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceHostingExtensions_UseWindowsServiceIntegration_" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.UseWindowsServiceIntegration*" data-overload></a>
+
+  <h3 id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceHostingExtensions_UseWindowsServiceIntegration_Microsoft_Extensions_Hosting_IHostBuilder_System_Action_Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions__" data-uid="Invex.Extensions.Hosting.WindowsServices.WindowsServiceHostingExtensions.UseWindowsServiceIntegration(Microsoft.Extensions.Hosting.IHostBuilder,System.Action{Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions})">
+    <span dir="auto">UseWindowsServiceIntegration(IHostBuilder, Action&lt;WindowsServiceOptions&gt;?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceHostingExtensions.cs/#L118"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds Windows service support to a host built with <code>Host.CreateDefaultBuilder</code> or another
+<span class="xref">Microsoft.Extensions.Hosting.IHostBuilder</span>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IHostBuilder UseWindowsServiceIntegration(this IHostBuilder hostBuilder, Action&lt;WindowsServiceOptions&gt;? configure = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>hostBuilder</code> <span class="xref">IHostBuilder</span></dt>
+    <dd><p>The host builder.</p>
+</dd>
+    <dt><code>configure</code> <span class="xref">Action</span>&lt;<a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html">WindowsServiceOptions</a>&gt;</dt>
+    <dd><p>Configures the service, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> to use the defaults.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IHostBuilder</span></dt>
+    <dd><p><code class="paramref">hostBuilder</code>, so further calls can be chained.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Invex_Extensions_Hosting_WindowsServices_WindowsServiceHostingExtensions_UseWindowsServiceIntegration_Microsoft_Extensions_Hosting_IHostBuilder_System_Action_Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Unset names default to the entry assembly's name, which is the host's default application name. Call this
+once; a second call replaces the options the service commands use.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ArgumentNullException</span></dt>
+    <dd><p><code class="paramref">hostBuilder</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+    <dt><span class="xref">ArgumentException</span></dt>
+    <dd><p>The configured <a class="xref" href="Invex.Extensions.Hosting.WindowsServices.WindowsServiceOptions.html#Invex_Extensions_Hosting_WindowsServices_WindowsServiceOptions_ServiceName">ServiceName</a> is longer than 80 characters or contains
+<code>/</code> or <code>&lt;/code&gt;.</code></p>
+</dd>
+  </dl>
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Invex-Games/hosting-extensions/blob/v1.3.0/src/Invex.Extensions.Hosting.WindowsServices/WindowsServiceHostingExtensions.cs/#L66" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Invex.Extensions.Hosting · MIT License · Invex Games
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
